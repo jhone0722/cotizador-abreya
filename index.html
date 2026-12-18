@@ -326,6 +326,13 @@
   .totals .grand span{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.12em;}
   .totals .grand b{font-family:var(--display); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums;}
 
+  .doc-important{
+    margin:0 0 2mm; padding:3px 11px 4px; background:#fdf0ee; border:1.5px solid #c0392b; border-radius:8px;
+    font-size:10.5px; color:#3a1410; line-height:1.36; font-weight:600;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact; page-break-inside:avoid; break-inside:avoid;
+  }
+  .doc-important h4{display:inline; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#c0392b; margin-right:6px;}
+  .doc-important p{display:inline; white-space:pre-line;}
   .cond-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:3mm;}
   .cond{background:var(--d-soft); border:1px solid var(--d-line); border-radius:9px; padding:7px 11px;}
   .cond h4{font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--d-brand); margin-bottom:4px;}
@@ -1292,6 +1299,15 @@
 
     <div class="field-group">
       <h2>03 · Condiciones y coordinación</h2>
+      <div class="cond-row">
+        <label class="checkbox-field" style="margin-bottom:0; align-items:flex-start;">
+          <input type="checkbox" id="qPayNoteShow" checked style="margin-top:3px;">
+          <span><b style="color:#e0524a;">IMPORTANTE · Forma de pago</b> — viene marcada y se destaca primero en Condiciones</span>
+        </label>
+      </div>
+      <div class="field" style="margin:0 0 14px 26px;">
+        <textarea id="qPayNote" rows="4">Todos los servicios se pagan al contado, al término del trabajo, por transferencia o efectivo. No trabajamos con facturas a crédito ni con pagos a días posteriores. Cualquier otra forma de pago debe coordinarse y acordarse por escrito antes de realizar el servicio.</textarea>
+      </div>
       <div class="field"><label>Incluye</label><textarea id="qIncl" rows="2">Materiales, instalación y traslado.</textarea></div>
       <div class="field"><label>No incluye</label><textarea id="qExcl" rows="2" placeholder="Trabajos fuera del alcance"></textarea></div>
       <div class="field"><label>Programación</label><textarea id="qSched" rows="2" placeholder="Plazo, fecha y requisitos de acceso"></textarea></div>
@@ -1455,6 +1471,10 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
 
       <section class="doc-sec">
         <div class="sec-h"><span class="n" id="secN3">03</span>Condiciones y coordinación</div>
+        <div class="doc-important" id="outPayNoteBlock" style="display:none;">
+          <h4>Importante · Forma de pago</h4>
+          <p id="outPayNote"></p>
+        </div>
         <div class="cond-grid">
           <div class="cond" id="outInclRow"><h4><span class="dot ok"></span>Incluye</h4><p id="outIncl"></p></div>
           <div class="cond" id="outExclRow"><h4><span class="dot no"></span>No incluye</h4><p id="outExcl"></p></div>
@@ -2978,6 +2998,11 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     document.getElementById('outNotes').innerHTML = notesHtml;
     document.getElementById('outObsBox').style.display = notesHtml.replace(/<[^>]*>|&nbsp;|\s/g, '') ? '' : 'none';
 
+    // Nota importante de forma de pago (destacada, antes de las condiciones)
+    const payNoteText = document.getElementById('qPayNoteShow').checked ? document.getElementById('qPayNote').value.trim() : '';
+    document.getElementById('outPayNoteBlock').style.display = payNoteText ? 'block' : 'none';
+    document.getElementById('outPayNote').textContent = payNoteText;
+
     // Datos bancarios
     document.getElementById('outBankBlock').style.display = document.getElementById('qBankShow').checked ? 'block' : 'none';
     document.getElementById('outBank').innerHTML = document.getElementById('qBank').value.split('\n').filter(l => l.trim()).map(l => {
@@ -3043,6 +3068,7 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
         customSelected: Array.from(customSel, ([id, text]) => ({ id, text }))
       },
       payCond: document.getElementById('qPayCond').value,
+      payNote: { on: document.getElementById('qPayNoteShow').checked, text: document.getElementById('qPayNote').value },
       bankShow: document.getElementById('qBankShow').checked,
       bank: document.getElementById('qBank').value,
       images: images,
@@ -3093,6 +3119,8 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     applyBuiltinVisibility();
     document.getElementById('qBankShow').checked = !!s.bankShow;
     document.getElementById('qPayCond').value = s.payCond != null ? s.payCond : '';
+    document.getElementById('qPayNoteShow').checked = !!(s.payNote && s.payNote.on);
+    document.getElementById('qPayNote').value = (s.payNote && s.payNote.text) || document.getElementById('qPayNote').defaultValue;
     document.getElementById('qBank').value = s.bank || '';
     images = s.images || [];
     cqState = { titulo: s.croquis?.titulo || '', groups: s.croquis?.groups || [] };
@@ -3409,10 +3437,11 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     root.removeAttribute('id');
     root.style.cssText += ';zoom:1; width:' + PDF_W + 'px; min-height:0; box-shadow:none; margin:0;';
     root.querySelectorAll('.page-break-indicator').forEach(e => e.remove());
+    root.querySelectorAll('.doc-important').forEach(n => { if(n.style.display === 'none') n.remove(); });
     // El documento AbreYa no tiene pie repetido: se corta entre sus bloques (tarjetas, secciones, filas, cuadros, firma)
     return {
       root: root, footer: null, fileName: 'AbreYa - ' + num + '.pdf',
-      rows: '.doc-header, .doc-titlebar, .doc-parties, .sec-h, .svc-name, .svc-scope, .doc-items thead, .doc-items tbody tr, .doc-sum, .cond-grid, .doc-bank, .doc-images h3, .doc-img-item, .cq-doc-svg-wrap',
+      rows: '.doc-header, .doc-titlebar, .doc-parties, .sec-h, .svc-name, .svc-scope, .doc-items thead, .doc-items tbody tr, .doc-sum, .doc-important, .cond-grid, .doc-bank, .doc-images h3, .doc-img-item, .cq-doc-svg-wrap',
       before: '.doc-sec, .doc-accept',
       hard: '.doc-images'
     };
@@ -3518,6 +3547,8 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     applyBuiltinVisibility();
     document.getElementById('qBankShow').checked = true;
     document.getElementById('qPayCond').value = "Transferencia o efectivo.";
+    document.getElementById('qPayNoteShow').checked = true;
+    document.getElementById('qPayNote').value = document.getElementById('qPayNote').defaultValue;
     document.getElementById('qWarranty').value = "Garantía integral de 3 meses sobre la mano de obra e instalación técnica.";
     document.getElementById('qIncl').value = "Materiales, instalación y traslado.";
     document.getElementById('qExcl').value = '';
@@ -3556,7 +3587,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   // init de la app (formulario) — corre siempre, esté o no logueado
   document.getElementById('qDate').value = new Date().toISOString().slice(0,10);
   try{ document.execCommand('defaultParagraphSeparator', false, 'div'); }catch(e){}
-  ['cName','cAddr','cContact','qNum','qDate','qValid','qService','qServiceShow','qIva','qAbonoOn','qAbonoLabel','qAbonoAmount','qNotes','qCondValida','qCondGarantia','qCondNoVisita','qCond50','qBankShow','qBank','qPayCond','cRut','qScope','qDiscOn','qDiscType','qDiscValue','qIncl','qExcl','qSched','qWarranty'].forEach(id=>{
+  ['cName','cAddr','cContact','qNum','qDate','qValid','qService','qServiceShow','qIva','qAbonoOn','qAbonoLabel','qAbonoAmount','qNotes','qCondValida','qCondGarantia','qCondNoVisita','qCond50','qPayNoteShow','qPayNote','qBankShow','qBank','qPayCond','cRut','qScope','qDiscOn','qDiscType','qDiscValue','qIncl','qExcl','qSched','qWarranty'].forEach(id=>{
     document.getElementById(id).addEventListener('input', update);
   });
   document.getElementById('imgUpload').addEventListener('change', (e) => {
