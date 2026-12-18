@@ -156,11 +156,12 @@
   }
   .field{margin-bottom:12px;}
   .field label{display:block; font-size:12.5px; color:var(--steel-500); margin-bottom:5px;}
-  .field input, .field textarea{
+  .field input, .field textarea, .field select{
     width:100%; background:var(--panel-2); border:1px solid var(--line-strong);
     border-radius:8px; padding:9px 11px; font-size:13.5px; color:var(--steel-100);
   }
-  .field input:focus, .field textarea:focus{outline:none; border-color:var(--blue-500);}
+  .field input:focus, .field textarea:focus, .field select:focus{outline:none; border-color:var(--blue-500);}
+  .field select{ min-height:38px; font-family:inherit; }
   .field textarea{resize:vertical; min-height:90px; line-height:1.5;}
   .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
 
@@ -534,7 +535,7 @@
   #agendaRoot .side-summary-row .v.amber{ color:var(--amber-ink); }
   #agendaRoot .side-summary-row .v.green{ color:var(--green-ink); }
 
-  #agendaRoot .sidebar-footer{ margin-top:auto; font-size:11px; color:var(--ink-faint); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  #agendaRoot .sidebar-footer{ margin-top:auto; font-size:11px; color:var(--ink-faint); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
 
   /* login */
   #agendaRoot .login-screen{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:var(--paper); }
@@ -598,6 +599,34 @@
   #agendaRoot .done-toggle.checked{ background:var(--accent); border-color:var(--accent); color:#fff; }
   #agendaRoot .done-toggle svg{ width:12px; height:12px; display:block; }
   #agendaRoot .service-card.is-done{ opacity:.65; }
+  #agendaRoot [hidden]{ display:none !important; }
+  /* Pendientes y cobranza */
+  #agendaRoot .tab .count.alert{ background:var(--danger); color:#fff; border-radius:10px; padding:1px 7px; font-size:11px; margin-left:4px; }
+  #agendaRoot .tab .count.alert:empty{ display:none; }
+  #agendaRoot .todo-wrap{ display:flex; flex-direction:column; gap:18px; }
+  #agendaRoot .todo-sec{ display:flex; flex-direction:column; gap:8px; }
+  #agendaRoot .todo-sec h3{ margin:0; font-size:15px; font-family:var(--font-display); color:var(--ink); }
+  #agendaRoot .todo-item{ display:flex; justify-content:space-between; align-items:center; gap:10px 16px; flex-wrap:wrap; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface); padding:11px 13px; }
+  #agendaRoot .todo-item .ti-info{ display:flex; flex-direction:column; gap:2px; min-width:200px; flex:1; font-size:12.5px; color:var(--ink-soft); }
+  #agendaRoot .todo-item .ti-info b{ font-size:14px; color:var(--ink); }
+  #agendaRoot .todo-item .ti-money{ font-family:var(--font-mono); font-weight:700; font-size:16px; color:var(--amber-ink); }
+  #agendaRoot .todo-item .ti-actions{ display:flex; gap:6px; flex-wrap:wrap; }
+  #agendaRoot a.btn{ text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  #agendaRoot .btn.btn-wsp{ background:#25d366; color:#06331a; border-color:#25d366; }
+  #agendaRoot .btn.off{ opacity:.45; pointer-events:none; }
+  #agendaRoot textarea.cfg{ width:100%; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:var(--radius-sm); padding:9px 10px; font:inherit; font-size:13px; }
+
+  /* Indefinidos ("fantasma"): visita sin servicio concretado. No suman en cantidad ni en montos */
+  #agendaRoot{ --ghost:#7d8598; --ghost-soft:rgba(125,133,152,.13); }
+  #agendaRoot .service-card.ghost{ border:1px dashed var(--ghost); background:var(--ghost-soft); box-shadow:none; }
+  #agendaRoot .service-card.ghost .service-time .t, #agendaRoot .service-card.ghost .service-client, #agendaRoot .service-card.ghost .service-desc,
+  #agendaRoot .service-card.ghost .service-addr, #agendaRoot .service-card.ghost .amount{ color:var(--ghost); }
+  #agendaRoot .service-card.ghost .amount{ text-decoration:line-through; }
+  #agendaRoot .done-toggle.ghost-mark{ border:1px dashed var(--ghost); background:none; cursor:default; font-size:12px; line-height:1; display:flex; align-items:center; justify-content:center; }
+  #agendaRoot .status-pill.indefinido{ background:transparent; color:var(--ghost); border:1px dashed var(--ghost); }
+  #agendaRoot .chip.ghost{ border:1px dashed var(--ghost); color:var(--ghost); }
+  #agendaRoot .side-summary-row.ghost-row{ cursor:pointer; color:var(--ghost); }
+  #agendaRoot .side-summary-row.ghost-row[hidden]{ display:none; }
   /* Servicios asignados al socio (CerraVolt): color propio para distinguirlos */
   #agendaRoot .service-card.assigned{ box-shadow:inset 4px 0 0 #7c4dff; background:rgba(124,77,255,.07); }
   #agendaRoot .status-pill.asignado{ background:rgba(124,77,255,.16); color:#7c4dff; }
@@ -728,6 +757,8 @@
   #agendaRoot .month-chip.pendiente{ background:var(--amber-soft); color:var(--amber-ink); border-left-color:var(--amber); }
   #agendaRoot .month-chip.pagado{ background:var(--green-soft); color:var(--green-ink); border-left-color:var(--green); }
   #agendaRoot .month-chip.is-done{ opacity:.55; text-decoration:line-through; }
+  #agendaRoot .wchip.ghost{ border:1px dashed var(--ghost); border-left-width:3px; background:var(--ghost-soft); color:var(--ghost); }
+  #agendaRoot .month-chip.ghost{ background:var(--ghost-soft); color:var(--ghost); border-left:2px dashed var(--ghost); font-style:italic; }
   #agendaRoot .month-more{ font-size:10px; color:var(--ink-faint); padding-left:3px; }
 
   /* pagos tab */
@@ -865,6 +896,7 @@
     #agendaRoot .month-cell{ min-height:58px; padding:3px; }
     #agendaRoot .month-chip{ display:none; }
     #agendaRoot .month-cell.has-items{ background:var(--accent-soft); }
+    #agendaRoot .month-cell.has-ghost:not(.has-items){ background:var(--ghost-soft); }
     #agendaRoot .pagos-filters{ width:100%; }
   }
 
@@ -1235,7 +1267,13 @@
       <div class="field" style="margin-top:14px;">
         <label class="checkbox-field"><input type="checkbox" id="qIva" checked> Agregar IVA (19%) — ingresa los precios sin IVA</label>
       </div>
-      <div class="field"><label>Descuento (CLP, antes de IVA)</label><input id="qDiscount" type="number" min="0" step="100" value="0"></div>
+      <div class="field" style="margin-top:10px;">
+        <label class="checkbox-field"><input type="checkbox" id="qDiscOn"> Aplicar descuento (porcentaje o monto, antes de IVA)</label>
+      </div>
+      <div class="row2" id="discFields" style="display:none; margin-top:8px;">
+        <div class="field"><label>Tipo de descuento</label><select id="qDiscType"><option value="pct">Porcentaje (%)</option><option value="amt">Monto ($)</option></select></div>
+        <div class="field"><label id="qDiscLabel">Descuento (%)</label><input id="qDiscValue" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+      </div>
       <div class="field" style="margin-top:10px;">
         <label class="checkbox-field"><input type="checkbox" id="qAbonoOn"> Descontar abono (ej. visita técnica pagada)</label>
       </div>
@@ -1517,6 +1555,7 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     <div class="side-summary" id="side-summary">
       <div class="side-summary-title">Resumen del mes</div>
       <div class="side-summary-row"><span>Servicios agendados</span><span class="v" id="sum-count">–</span></div>
+      <div class="side-summary-row ghost-row" id="sum-ghost-row" role="button" tabindex="0" title="Ver todos los indefinidos" hidden><span>👻 Indefinidos (todos) ›</span><span class="v" id="sum-ghost">0</span></div>
       <div class="side-summary-row"><span>Por cobrar</span><span class="v amber" id="sum-pending">–</span></div>
       <div class="side-summary-row"><span>Cobrado</span><span class="v green" id="sum-paid">–</span></div>
       <div class="side-summary-row"><span>Gastos y compras</span><span class="v red" id="sum-expenses">–</span></div>
@@ -1533,12 +1572,16 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
 
     <div class="sidebar-footer">
       <button class="btn btn-ghost btn-sm" id="btn-back">← Cotizador</button>
+      <button class="btn btn-ghost btn-sm" id="btn-backup" title="Descargar o restaurar una copia de tus datos">💾 Respaldo</button>
+      <button class="btn btn-ghost btn-sm" id="btn-trash" title="Recuperar lo eliminado">🗑 Papelera</button>
     </div>
   </aside>
 
   <main class="main">
     <nav class="tabs">
       <button class="tab active" data-tab="agenda" id="tab-agenda">Agenda</button>
+      <button class="tab" data-tab="pendientes" id="tab-pendientes">Pendientes<span class="count alert" id="todo-count"></span></button>
+      <button class="tab" data-tab="cobranza" id="tab-cobranza">Cobranza<span class="count alert" id="due-count"></span></button>
       <button class="tab" data-tab="clientes" id="tab-clientes">Clientes <span class="count" id="clients-count"></span></button>
       <button class="tab" data-tab="tecnicos" id="tab-tecnicos">Técnicos <span class="count" id="techs-count"></span></button>
       <button class="tab" data-tab="pagos" id="tab-pagos">Pagos</button>
@@ -1547,6 +1590,9 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
       <button class="tab" data-tab="comparar" id="tab-comparar">Comparar</button>
       <button class="tab" data-tab="informe" id="tab-informe">Informe</button>
     </nav>
+
+    <section id="view-pendientes" hidden><div id="todo-results" class="todo-wrap"></div></section>
+    <section id="view-cobranza" hidden><div id="due-results" class="todo-wrap"></div></section>
 
     <section id="view-agenda">
       <div class="agenda-header">
@@ -1574,6 +1620,7 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
           <button data-filter="unpaid">Por cobrar</button>
           <button data-filter="invoiced">Con factura</button>
           <button data-filter="uninvoiced">Sin factura</button>
+          <button data-filter="ghost">👻 Indefinidos</button>
         </div>
       </div>
       <div class="agenda-list" id="agenda-list">
@@ -1984,6 +2031,11 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
       this.show('cotizador');
       switchTab('cotizacion');
       await loadQuoteByNum(num);
+    },
+    // Tras restaurar desde la papelera o un respaldo, se vuelven a leer las listas del cotizador
+    reloadSaved(){
+      if(!currentUser) return;
+      refreshSavedList(); refreshClientsList(); refreshGlassTypes(); refreshCustomConds();
     }
   };
   window.AYApp = AYApp;
@@ -2156,7 +2208,7 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
         const now = new Date().toISOString();
         const id = cerravoltAssign ? cerravoltAssign.id : 'ay-' + Date.now().toString(36);
         // status null: CerraVolt decide (solicitud si ya tiene un servicio a esa hora)
-        const svcAmount = computeTotal(items, document.getElementById('qIva').checked, parseFloat(document.getElementById('qDiscount').value) || 0);   // valor del servicio: el socio lo ve en su tarjeta
+        const svcAmount = computeTotal(items, document.getElementById('qIva').checked, currentDiscount());   // valor del servicio: el socio lo ve en su tarjeta
         const data = { date, time, durationMin, sharePct: pct, amount: svcAmount, status: null, source: 'AbreYa', updatedAt: now };
         if(!cerravoltAssign) data.createdAt = now;
         await cerravoltBlocks(user.uid).doc(id).set(data, { merge: true });
@@ -2226,7 +2278,10 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
       address: document.getElementById('cAddr').value.trim(),
       description: document.getElementById('qService').value.trim() || (firstItem ? firstItem.desc.trim() : ''),
       quoteNumber: document.getElementById('qNum').value.trim(),
-      amount: computeTotal(items, document.getElementById('qIva').checked, parseFloat(document.getElementById('qDiscount').value) || 0)
+      amount: computeTotal(items, document.getElementById('qIva').checked, currentDiscount()),
+      deposit: document.getElementById('qAbonoOn').checked
+        ? { amount: Math.max(0, Number(document.getElementById('qAbonoAmount').value) || 0), note: document.getElementById('qAbonoLabel').value.trim() || 'Visita técnica' }
+        : null
     });
   }
 
@@ -2895,11 +2950,16 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     // Totals
     const showIva = document.getElementById('qIva').checked;
     const totalsEl = document.getElementById('outTotals');
-    const discount = Math.min(Math.max(Math.round(parseFloat(document.getElementById('qDiscount').value) || 0), 0), subtotal);
+    document.getElementById('discFields').style.display = document.getElementById('qDiscOn').checked ? '' : 'none';
+    const dType = document.getElementById('qDiscType').value;
+    document.getElementById('qDiscLabel').textContent = dType === 'amt' ? 'Monto del descuento ($)' : 'Descuento (%)';
+    const discount = calcDiscount(subtotal, currentDiscount());
     const net = subtotal - discount;
     const iva = showIva ? Math.round(net * 0.19) : 0;
+    const dv = Number(document.getElementById('qDiscValue').value) || 0;
+    const dLabel = dType === 'amt' ? 'Descuento' : 'Descuento (' + (Math.round(Math.min(dv, 100) * 100) / 100) + '%)';
     let rows = `<tr><td>Subtotal neto</td><td>${clp(subtotal)}</td></tr>`;
-    if(discount > 0) rows += `<tr class="disc"><td>Descuento</td><td>−${clp(discount)}</td></tr><tr><td>Neto después de descuento</td><td>${clp(net)}</td></tr>`;
+    if(discount > 0) rows += `<tr class="disc"><td>${dLabel}</td><td>−${clp(discount)}</td></tr><tr><td>Neto después de descuento</td><td>${clp(net)}</td></tr>`;
     if(showIva) rows += `<tr><td>IVA (19%)</td><td>${clp(iva)}</td></tr>`;
     // Abono (ej. visita técnica pagada): se descuenta del total y queda el saldo a pagar
     const abonoOn = document.getElementById('qAbonoOn').checked;
@@ -2959,7 +3019,7 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
         rut: document.getElementById('cRut').value
       },
       scope: document.getElementById('qScope').value,
-      discount: parseFloat(document.getElementById('qDiscount').value) || 0,
+      discount: currentDiscount(),
       abono: {
         on: document.getElementById('qAbonoOn').checked,
         label: document.getElementById('qAbonoLabel').value,
@@ -3003,7 +3063,11 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     document.getElementById('cContact').value = s.client?.contact || '';
     document.getElementById('cRut').value = s.client?.rut || '';
     document.getElementById('qScope').value = s.scope || '';
-    document.getElementById('qDiscount').value = s.discount || 0;
+    // Compatibilidad: las cotizaciones antiguas guardaban el descuento como un monto (número)
+    const sd = (typeof s.discount === 'number' || typeof s.discount === 'string') ? { on: Number(s.discount) > 0, type: 'amt', value: Number(s.discount) || '' } : (s.discount || {});
+    document.getElementById('qDiscOn').checked = !!sd.on;
+    document.getElementById('qDiscType').value = sd.type === 'amt' ? 'amt' : 'pct';
+    document.getElementById('qDiscValue').value = sd.value || '';
     cerravoltAssign = s.cerravolt || null;
     refreshCerravoltRemote();
     document.getElementById('qAbonoOn').checked = !!s.abono?.on;
@@ -3041,9 +3105,21 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     update();
   }
 
+  // Descuento de la cotización: porcentaje o monto fijo, se aplica sobre el neto (antes de IVA).
+  // Acepta también el formato antiguo (número = monto en CLP).
+  function calcDiscount(sub, d){
+    if(typeof d === 'number' || typeof d === 'string') d = { on: true, type: 'amt', value: d };
+    if(!d || !d.on) return 0;
+    const v = Math.max(0, Number(d.value) || 0);
+    const amt = d.type === 'amt' ? v : sub * Math.min(v, 100) / 100;
+    return Math.min(Math.round(amt), Math.round(sub));
+  }
+  function currentDiscount(){
+    return { on: document.getElementById('qDiscOn').checked, type: document.getElementById('qDiscType').value, value: document.getElementById('qDiscValue').value };
+  }
   function computeTotal(its, iva, discount){
     const sub = Math.round((its || []).reduce((acc, it) => acc + (it.qty||0) * (it.price||0), 0));
-    const net = sub - Math.min(Math.max(Math.round(discount||0), 0), sub);
+    const net = sub - calcDiscount(sub, discount);
     return net + (iva ? Math.round(net * 0.19) : 0);
   }
 
@@ -3146,7 +3222,7 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
 
   function computeTotal(its, iva, discount){
     const sub = Math.round((its || []).reduce((acc, it) => acc + (it.qty||0) * (it.price||0), 0));
-    const net = sub - Math.min(Math.max(Math.round(discount||0), 0), sub);
+    const net = sub - calcDiscount(sub, discount);
     return net + (iva ? Math.round(net * 0.19) : 0);
   }
 
@@ -3401,9 +3477,15 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
   }
 
   async function deleteQuoteByNum(num){
-    if(!confirm('¿Eliminar la cotización N° ' + num + '? Esta acción no se puede deshacer.')) return;
+    if(!confirm('¿Eliminar la cotización N° ' + num + '? Irá a la papelera (Agenda → Pendientes → Papelera) y la puedes recuperar.')) return;
     try{
-      await userQuotesRef().doc(num).delete();
+      try{
+        await window.AYAgenda.trashDoc('quotes', num);
+      }catch(e){
+        // Una cotización con muchas imágenes puede no caber en la papelera: se ofrece borrarla directo
+        if(!(e && e.code === 'invalid-argument') || !confirm('Esta cotización es muy pesada para guardarla en la papelera. ¿Eliminarla definitivamente? No se podrá recuperar.')) throw e;
+        await userQuotesRef().doc(num).delete();
+      }
       if(currentNum === num) currentNum = null;
       await refreshSavedList();
       showSaveStatus('Eliminada N° ' + num);
@@ -3441,7 +3523,9 @@ Correo Avisos: abreya.chile@gmail.com</textarea>
     document.getElementById('qExcl').value = '';
     document.getElementById('qSched').value = '';
     document.getElementById('qScope').value = '';
-    document.getElementById('qDiscount').value = 0;
+    document.getElementById('qDiscOn').checked = false;
+    document.getElementById('qDiscType').value = 'pct';
+    document.getElementById('qDiscValue').value = '';
     cerravoltAssign = null;
     refreshCerravoltRemote();
     document.getElementById('qAbonoOn').checked = false;
@@ -3472,7 +3556,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   // init de la app (formulario) — corre siempre, esté o no logueado
   document.getElementById('qDate').value = new Date().toISOString().slice(0,10);
   try{ document.execCommand('defaultParagraphSeparator', false, 'div'); }catch(e){}
-  ['cName','cAddr','cContact','qNum','qDate','qValid','qService','qServiceShow','qIva','qAbonoOn','qAbonoLabel','qAbonoAmount','qNotes','qCondValida','qCondGarantia','qCondNoVisita','qCond50','qBankShow','qBank','qPayCond','cRut','qScope','qDiscount','qIncl','qExcl','qSched','qWarranty'].forEach(id=>{
+  ['cName','cAddr','cContact','qNum','qDate','qValid','qService','qServiceShow','qIva','qAbonoOn','qAbonoLabel','qAbonoAmount','qNotes','qCondValida','qCondGarantia','qCondNoVisita','qCond50','qBankShow','qBank','qPayCond','cRut','qScope','qDiscOn','qDiscType','qDiscValue','qIncl','qExcl','qSched','qWarranty'].forEach(id=>{
     document.getElementById(id).addEventListener('input', update);
   });
   document.getElementById('imgUpload').addEventListener('change', (e) => {
@@ -3537,6 +3621,7 @@ Correo Avisos: abreya.chile@gmail.com`;
     advances: new Map(),   // id -> adelanto a un técnico
     blocks: new Map(),     // id -> horario apartado desde CerraVolt (sin detalle)
     techPayments: new Map(),// id -> pago registrado a un técnico (período + monto + método)
+    settings: {},          // datos bancarios, mensajes y fecha del último respaldo (meta/ajustes)
     selectedDate: isoFromDate(new Date()),
     calYear: new Date().getFullYear(),
     calMonth: new Date().getMonth(),
@@ -3614,6 +3699,13 @@ Correo Avisos: abreya.chile@gmail.com`;
       console.error('clients snapshot error', err);
       showBanner('No se pudo sincronizar los clientes (' + err.code + '). Revisa las reglas de Firestore.');
     }));
+
+    unsubs.push(db.collection('meta').onSnapshot(function(snap){
+      var st = {};
+      snap.docs.forEach(function(d){ if(d.id === 'ajustes') st = d.data(); });
+      state.settings = st;
+      renderAll();
+    }, function(err){ console.error('settings snapshot error', err); }));
 
     unsubs.push(db.collection('technicians').orderBy('name').onSnapshot(function(snap){
       var m = new Map();
@@ -3700,6 +3792,16 @@ Correo Avisos: abreya.chile@gmail.com`;
       technician: data.technician || '', paymentStatus: data.paymentStatus || 'pendiente',
       notes: data.notes || ''
     };
+    // Factura e IVA del monto: 'none' | 'incluido' (el monto ya trae IVA) | 'neto' (se suma el 19%)
+    if(data.vat){
+      var prev = existingId ? (state.services.get(existingId) || {}) : {};
+      if(data.vat === 'none'){ payload.invoiced = false; payload.invoiceNumber = ''; payload.invoiceDate = ''; payload.ivaMode = 'incluido'; }
+      else { payload.invoiced = true; payload.ivaMode = data.vat; payload.invoiceDate = prev.invoiceDate || isoFromDate(new Date()); if(!existingId) payload.invoiceNumber = ''; }
+    }
+    if(!existingId && data.deposit && Number(data.deposit.amount) > 0){
+      payload.deposits = [{ id: newExpId(), amount: Number(data.deposit.amount), method: data.deposit.method || 'transferencia',
+        date: isoFromDate(new Date()), byTech: data.deposit.method === 'efectivo' && !!data.deposit.byTech, note: data.deposit.note || '' }];
+    }
     if(existingId){
       await state.db.collection('services').doc(existingId).update(payload);
     } else {
@@ -3718,12 +3820,536 @@ Correo Avisos: abreya.chile@gmail.com`;
   }
 
   async function deleteAppointment(id){
-    await state.db.collection('services').doc(id).delete();
+    await trashDoc('services', id);
+  }
+
+  async function setGhost(id, ghost){
+    // ghostPayId: si al reactivar ya estaba en un pago al técnico (se le reembolsó algo), se avisa en el detalle
+    var cur = state.services.get(id) || {};
+    var data = ghost ? { ghost: true, completed: false, ghostAt: isoFromDate(new Date()) } : { ghost: false, ghostPayId: cur.techPaymentId || '' };
+    await state.db.collection('services').doc(id).update(data);
+  }
+
+  /* ---------------- comprobante de abono ---------------- */
+  function receiptLines(r){
+    var s = r.s, d = r.d;
+    return [
+      ['Cliente', s.clientName || ''],
+      ['Servicio', s.description || ''],
+      ['Fecha del servicio', fmtShortDate(s.date)],
+      ['Fecha del abono', d.date ? fmtShortDate(d.date) : '—'],
+      ['Forma de pago', PAY_METHODS[d.method] || d.method || '—']
+    ];
+  }
+  function receiptMessage(r){
+    var s = r.s, d = r.d, rest = balanceOf(s);
+    var lines = ['*Comprobante de abono - AbreYa*', 'N° ' + r.number, '',
+      'Hola ' + s.clientName + ', recibimos su abono de *' + formatCLP(d.amount) + '*.', ''];
+    receiptLines(r).slice(1).forEach(function(x){ lines.push('• *' + x[0] + ':* ' + x[1]); });
+    lines.push('', 'Total: ' + formatCLP(totalDue(s)), 'Abonado: ' + formatCLP(receivedTotal(s)), '*Saldo pendiente: ' + formatCLP(rest) + '*');
+    if(rest > 0) lines.push('', 'Para pagar el saldo puede transferir a:', bankText());
+    lines.push('', '¡Gracias por confiar en nosotros!');
+    return lines.join('\n');
+  }
+  function receiptPdfOptions(r){
+    var s = r.s, d = r.d, rest = balanceOf(s);
+    var row = function(l, v, strong){ return '<tr><td style="padding:8px 0; color:#4a5b73; border-bottom:1px solid #e2e8f0;">'+l+'</td><td style="padding:8px 0; text-align:right; border-bottom:1px solid #e2e8f0;'+(strong?' font-weight:700; font-size:17px;':'')+'">'+v+'</td></tr>'; };
+    var root = document.createElement('div');
+    root.style.cssText = 'width:794px; box-sizing:border-box; padding:60px 64px; background:#fff; color:#102a50; font-family:Montserrat, Arial, sans-serif; font-size:14px; line-height:1.5;';
+    root.innerHTML =
+      '<div class="rc-b" style="display:flex; justify-content:space-between; border-bottom:3px solid #1b2f5e; padding-bottom:14px; margin-bottom:24px;">' +
+        '<div><img src="'+((document.querySelector('.doc-header img.brand-logo')||{}).src||'')+'" alt="AbreYa Cerrajería" style="height:64px; width:auto; display:block;"></div>' +
+        '<div style="text-align:right;"><div style="font-size:18px; font-weight:700;">Comprobante de abono</div><div style="color:#4a5b73;">N° '+escapeHtml(r.number)+'</div></div>' +
+      '</div>' +
+      '<div class="rc-b" style="background:#eef3f9; border-radius:12px; padding:18px 22px; margin-bottom:22px; text-align:center;"><div style="color:#4a5b73;">Monto recibido</div><div style="font-size:34px; font-weight:800;">'+formatCLP(d.amount)+'</div></div>' +
+      '<table class="rc-b" style="width:100%; border-collapse:collapse;">' +
+        receiptLines(r).map(function(x){ return row(x[0], escapeHtml(x[1])); }).join('') +
+        row('Total del servicio', formatCLP(totalDue(s))) + row('Total abonado', formatCLP(receivedTotal(s))) + row('Saldo pendiente', formatCLP(rest), true) +
+      '</table>' +
+      (rest > 0 ? '<div class="rc-b" style="margin-top:26px;"><div style="font-weight:700; margin-bottom:6px;">Datos para pagar el saldo</div><div style="white-space:pre-line;">'+escapeHtml(bankText())+'</div></div>' : '') +
+      '<div class="rc-b" style="margin-top:34px; color:#7c8ba3; font-size:12px;">Este comprobante no reemplaza una boleta ni una factura.</div>';
+    return { root: root, fileName: 'AbreYa - Comprobante ' + r.number + '.pdf', rows: '.rc-b' };
+  }
+
+  /* ---------------- cobranza: datos bancarios y mensajes ---------------- */
+  var DEFAULT_COBRO = 'Hola {cliente}, le escribimos de *AbreYa Cerrajería*.\n\nTiene un saldo pendiente de *{saldo}* por el servicio: {servicio} ({fecha}).\n{detalle}\n\nPuede transferir a:\n{banco}\n\nCuando realice el pago, envíenos el comprobante por este medio. ¡Gracias!';
+  var DEFAULT_ABONO = 'Hola {cliente}, le escribimos de *AbreYa Cerrajería*.\n\nPara reservar su servicio del {fecha} ({servicio}) puede abonar *{abono}*.\n{detalle}\n\nDatos para transferir:\n{banco}\n\nEnvíenos el comprobante por este medio. ¡Gracias!';
+  // Si no se han configurado, se usan los datos bancarios que trae la cotización
+  function bankText(){
+    var s = (state.settings.bank || '').trim();
+    if(s) return s;
+    var el = document.getElementById('qBank');
+    return el ? el.defaultValue.trim() : '';
+  }
+  // Abono sugerido para reservar: completar el 50% del total
+  function suggestedDeposit(v){ return Math.max(0, Math.round(totalDue(v) * 0.5) - receivedTotal(v)); }
+  function fillTemplate(tpl, v){
+    var got = receivedTotal(v), total = totalDue(v);
+    var vals = {
+      cliente: v.clientName || '', servicio: v.description || '', fecha: serviceDateLabel(v), codigo: v.trackingCode || '',
+      total: formatCLP(total), abonado: formatCLP(got), saldo: formatCLP(balanceOf(v)), abono: formatCLP(suggestedDeposit(v)), banco: bankText(),
+      detalle: 'Total: ' + formatCLP(total) + (got > 0 ? ' · Abonado: ' + formatCLP(got) + ' · Saldo: ' + formatCLP(balanceOf(v)) : '')
+    };
+    return tpl.replace(/\{(\w+)\}/g, function(m, k){ return Object.prototype.hasOwnProperty.call(vals, k) ? vals[k] : m; });
+  }
+  function collectMessage(v){ return fillTemplate(state.settings.msgCobro || DEFAULT_COBRO, v); }
+  function depositMessage(v){ return fillTemplate(state.settings.msgAbono || DEFAULT_ABONO, v); }
+
+  function addDaysIso(iso, n){ var d = dateFromISO(iso); d.setDate(d.getDate() + n); return isoFromDate(d); }
+  function daysSince(iso){ return Math.round((dateFromISO(isoFromDate(new Date())) - dateFromISO(iso)) / 86400000); }
+  function agoText(iso){ var n = daysSince(iso); return n <= 0 ? 'hoy' : (n === 1 ? 'ayer' : 'hace ' + n + ' días'); }
+
+  // Servicios con saldo por cobrar, separados en: trabajo hecho/fecha pasada, próximos y ya cubiertos
+  function receivables(){
+    var today = isoFromDate(new Date()), out = { due: [], next: [], covered: [] };
+    state.services.forEach(function(v, id){
+      if(v.ghost || v.paymentStatus === 'pagado' || !(totalDue(v) > 0)) return;
+      var s = Object.assign({ id: id }, v);
+      if(balanceOf(v) <= 0) out.covered.push(s);
+      else if(v.completed || v.date < today) out.due.push(s);
+      else out.next.push(s);
+    });
+    var byDate = function(a, b){ return (a.date + (a.time||'')).localeCompare(b.date + (b.time||'')); };
+    out.due.sort(byDate); out.next.sort(byDate); out.covered.sort(byDate);
+    return out;
+  }
+  function unconfirmedSoon(){
+    var today = isoFromDate(new Date()), tomorrow = addDaysIso(today, 1), out = [];
+    state.services.forEach(function(v, id){
+      if(v.ghost || v.completed || (v.date !== today && v.date !== tomorrow)) return;
+      if(v.confirmedFor === v.date + ' ' + v.time) return;
+      out.push(Object.assign({ id: id }, v));
+    });
+    out.sort(function(a, b){ return (a.date + a.time).localeCompare(b.date + b.time); });
+    return out;
+  }
+  function lastContact(v){ return v.followedAt || v.ghostAt || v.date; }
+  var FOLLOW_DAYS = 3;
+  function staleGhosts(){
+    return ghostServices().filter(function(v){ return daysSince(lastContact(v)) >= FOLLOW_DAYS; })
+      .sort(function(a, b){ return lastContact(a).localeCompare(lastContact(b)); });
+  }
+  function confirmMessage(v){
+    var today = isoFromDate(new Date());
+    var lines = 'Hola ' + v.clientName + ', le escribimos de *AbreYa Cerrajería*.\n\nLe recordamos su servicio de ' + (v.date === today ? 'hoy' : 'mañana') + ', ' +
+      serviceDateLabel(v) + ' a las ' + v.time + ', en ' + v.address + '.\nServicio: ' + v.description + '.';
+    if(receivedTotal(v) > 0 && balanceOf(v) > 0) lines += '\nSaldo por pagar: ' + formatCLP(balanceOf(v)) + '.';
+    return lines + '\n\n¿Nos confirma, por favor? ¡Gracias!';
+  }
+
+  // Botón de WhatsApp que además deja anotado cuándo se escribió
+  function waBtn(v, text, label, mark){
+    var link = v.phone ? waLink(v.phone, text) : '';
+    return '<a class="btn btn-wsp btn-sm'+(link?'':' off')+'" '+(link?'href="'+link+'"':'')+' target="_blank" rel="noopener" data-mark="'+mark+'" data-sid="'+v.id+'"'+(link?'':' title="Falta el teléfono"')+'>📲 '+label+'</a>';
+  }
+  async function markContact(id, kind){
+    var v = state.services.get(id); if(!v) return;
+    var today = isoFromDate(new Date()), data = {};
+    if(kind === 'remind'){ data.remindedAt = today; data.reminderCount = (Number(v.reminderCount)||0) + 1; }
+    else if(kind === 'confirm') data.confirmAskedAt = today;
+    else if(kind === 'follow') data.followedAt = today;
+    else return;
+    await state.db.collection('services').doc(id).update(data);
+  }
+  function itemHtml(v, info, money, actions){
+    return '<div class="todo-item"><div class="ti-info"><b>'+escapeHtml(v.clientName||'Sin nombre')+'</b>' +
+      '<span>'+escapeHtml(v.description||'')+'</span>' + info + '</div>' +
+      (money ? '<div class="ti-money">'+money+'</div>' : '') +
+      '<div class="ti-actions">'+actions+'</div></div>';
+  }
+  function openBtn(v){ return '<button type="button" class="btn btn-ghost btn-sm" data-open="'+v.id+'">Ver</button>'; }
+  function dueItem(v, upcoming){
+    var suggest = upcoming && suggestedDeposit(v) > 0;
+    var text = suggest ? depositMessage(v) : collectMessage(v);
+    var info = '<span>'+fmtShortDate(v.date)+(v.trackingCode?' · '+escapeHtml(v.trackingCode):'')+(upcoming?'':' · '+agoText(v.date))+(v.assignedTo?' · asignado a '+escapeHtml(v.assignedTo):'')+'</span>' +
+      '<span>Total '+formatCLP(totalDue(v))+(receivedTotal(v)>0?' · Abonado '+formatCLP(receivedTotal(v)):'')+'</span>' +
+      (v.remindedAt ? '<span>✉ Último mensaje '+agoText(v.remindedAt)+' ('+(v.reminderCount||1)+(Number(v.reminderCount)>1?' veces':' vez')+')</span>' : '');
+    return itemHtml(v, info, formatCLP(balanceOf(v)),
+      waBtn(v, text, suggest ? 'Pedir abono' : 'Cobrar', 'remind') +
+      '<button type="button" class="btn btn-ghost btn-sm" data-copy="'+v.id+'" data-kind="'+(suggest?'abono':'cobro')+'">Copiar mensaje</button>' +
+      openBtn(v));
+  }
+  function wireTodo(box){
+    box.querySelectorAll('[data-mark]').forEach(function(a){
+      a.addEventListener('click', function(){
+        var sid = a.getAttribute('data-sid'), kind = a.getAttribute('data-mark');
+        // con un instante de espera para que el enlace se abra antes de redibujar la lista
+        setTimeout(function(){ markContact(sid, kind).catch(function(e){ console.error(e); }); }, 300);
+      });
+    });
+    box.querySelectorAll('[data-open]').forEach(function(b){ b.onclick = function(){ openDetail(b.getAttribute('data-open')); }; });
+    box.querySelectorAll('[data-confirm]').forEach(function(b){
+      b.onclick = async function(){
+        var id = b.getAttribute('data-confirm'), v = state.services.get(id);
+        if(v) await state.db.collection('services').doc(id).update({ confirmedFor: v.date + ' ' + v.time });
+      };
+    });
+    box.querySelectorAll('[data-paid]').forEach(function(b){
+      b.onclick = async function(){
+        var id = b.getAttribute('data-paid'), v = state.services.get(id);
+        if(v && confirm('¿Marcar como pagado el servicio de ' + v.clientName + '?')) await setPaymentStatus(id, 'pagado');
+      };
+    });
+    box.querySelectorAll('[data-copy]').forEach(function(b){
+      b.onclick = async function(){
+        var id = b.getAttribute('data-copy'), v = state.services.get(id);
+        if(!v) return;
+        var s = Object.assign({ id: id }, v);
+        var text = b.getAttribute('data-kind') === 'abono' ? depositMessage(s) : collectMessage(s);
+        try{ await navigator.clipboard.writeText(text); b.textContent = 'Copiado ✓'; }
+        catch(e){ prompt('Copia el mensaje:', text); }
+      };
+    });
+    box.querySelectorAll('[data-go]').forEach(function(b){
+      b.onclick = function(){
+        var go = b.getAttribute('data-go');
+        if(go === 'cobranza'){ switchTab('cobranza'); renderCobranzaTab(); }
+        else if(go === 'backup') openBackupModal();
+        else if(go === 'trash') openTrashModal();
+        else if(go === 'ajustes') openCollectSettings();
+      };
+    });
+  }
+  function backupAge(){ return state.settings.lastBackupAt ? daysSince(state.settings.lastBackupAt) : null; }
+
+  function renderTodoBadges(){
+    if(!state.dbReady){ document.getElementById('todo-count').textContent = ''; document.getElementById('due-count').textContent = ''; return; }
+    var today = isoFromDate(new Date()), r = receivables();
+    var n = unconfirmedSoon().filter(function(v){ return v.confirmAskedAt !== today; }).length + staleGhosts().length +
+      r.due.filter(function(v){ return !v.remindedAt || daysSince(v.remindedAt) >= FOLLOW_DAYS; }).length;
+    document.getElementById('todo-count').textContent = n || '';
+    document.getElementById('due-count').textContent = r.due.length || '';
+  }
+
+  function renderPendientesTab(){
+    var box = document.getElementById('todo-results');
+    if(!state.dbReady) return;
+    var today = isoFromDate(new Date());
+    var soon = unconfirmedSoon(), stale = staleGhosts(), r = receivables(), age = backupAge();
+    var owed = r.due.reduce(function(a, v){ return a + balanceOf(v); }, 0);
+    var sec = function(title, body){ return '<div class="todo-sec"><h3>'+title+'</h3>'+body+'</div>'; };
+    var none = function(t){ return '<div class="field-hint">✓ '+t+'</div>'; };
+
+    var html = sec('📅 Citas por confirmar: hoy y mañana ('+soon.length+')', soon.length ? soon.map(function(v){
+      var info = '<span>'+(v.date === today ? 'Hoy' : 'Mañana')+' a las '+escapeHtml(v.time||'')+' · '+escapeHtml(v.address||'')+'</span>' +
+        (v.confirmAskedAt ? '<span>✉ Confirmación pedida '+agoText(v.confirmAskedAt)+'</span>' : '');
+      return itemHtml(v, info, '', waBtn(v, confirmMessage(v), 'Pedir confirmación', 'confirm') +
+        '<button type="button" class="btn btn-soft btn-sm" data-confirm="'+v.id+'">✓ Confirmada</button>' + openBtn(v));
+    }).join('') : none('No quedan citas por confirmar.'));
+
+    html += sec('💰 Saldos por cobrar ('+r.due.length+')'+(owed ? ' · '+formatCLP(owed) : ''), r.due.length
+      ? r.due.slice(0, 5).map(function(v){ return dueItem(v, false); }).join('') +
+        '<button type="button" class="btn btn-ghost btn-sm" data-go="cobranza">Ver toda la cobranza'+(r.due.length > 5 ? ' ('+(r.due.length - 5)+' más)' : '')+' ›</button>'
+      : none('No hay saldos vencidos.') + '<button type="button" class="btn btn-ghost btn-sm" data-go="cobranza">Ver cobranza ›</button>');
+
+    html += sec('👻 Indefinidos sin seguimiento hace '+FOLLOW_DAYS+' días o más ('+stale.length+')', stale.length ? stale.map(function(v){
+      var info = '<span>'+(v.followedAt ? 'Último seguimiento ' : 'Indefinido desde ')+agoText(lastContact(v))+' · '+formatCLP(v.amount)+'</span>';
+      return itemHtml(v, info, '', waBtn(v, clientWaMessage(v), 'Hacer seguimiento', 'follow') + openBtn(v));
+    }).join('') : none('No hay indefinidos atrasados.'));
+
+    html += sec('💾 Respaldo y papelera', '<div class="todo-item"><div class="ti-info">' +
+      (age == null ? '<b>Aún no has descargado un respaldo.</b>' : '<b>Último respaldo: '+agoText(state.settings.lastBackupAt)+'</b>') +
+      '<span>'+(age == null || age >= 7 ? 'Conviene descargar uno por semana.' : 'Al día.')+'</span></div>' +
+      '<div class="ti-actions"><button type="button" class="btn btn-'+(age == null || age >= 7 ? 'primary' : 'ghost')+' btn-sm" data-go="backup">Abrir respaldo</button><button type="button" class="btn btn-ghost btn-sm" data-go="trash">🗑 Papelera</button></div></div>');
+
+    box.innerHTML = html;
+    wireTodo(box);
+  }
+
+  function renderCobranzaTab(){
+    var box = document.getElementById('due-results');
+    if(!state.dbReady) return;
+    var r = receivables();
+    var sum = function(l){ return l.reduce(function(a, v){ return a + balanceOf(v); }, 0); };
+    var stat = function(l, v){ return '<div class="pay-stat"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>'; };
+    var clients = new Set(r.due.concat(r.next).map(function(v){ return v.clientId || v.clientName; }));
+    var html = '<div class="pay-stat-grid">' + stat('Por cobrar (total)', formatCLP(sum(r.due) + sum(r.next))) +
+        stat('Trabajos hechos o atrasados', formatCLP(sum(r.due))) + stat('Próximos servicios', formatCLP(sum(r.next))) + stat('Clientes con saldo', clients.size) + '</div>' +
+      '<div class="button-row"><button type="button" class="btn btn-soft btn-sm" data-go="ajustes">⚙ Datos bancarios y mensajes</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="btn-export-due">⬇ CSV</button></div><div class="wa-hint" id="due-hint" hidden></div>';
+    html += '<div class="todo-sec"><h3>Por cobrar: trabajo hecho o fecha pasada ('+r.due.length+')</h3>' +
+      (r.due.length ? r.due.map(function(v){ return dueItem(v, false); }).join('') : '<div class="field-hint">✓ No hay saldos atrasados.</div>') + '</div>';
+    html += '<div class="todo-sec"><h3>Próximos servicios ('+r.next.length+')</h3>' +
+      (r.next.length ? r.next.map(function(v){ return dueItem(v, true); }).join('') : '<div class="field-hint">No hay servicios próximos con saldo.</div>') + '</div>';
+    if(r.covered.length){
+      html += '<div class="todo-sec"><h3>Ya pagaron todo, falta marcarlos ('+r.covered.length+')</h3>' + r.covered.map(function(v){
+        return itemHtml(v, '<span>'+fmtShortDate(v.date)+' · recibido '+formatCLP(receivedTotal(v))+'</span>', '',
+          '<button type="button" class="btn btn-primary btn-sm" data-paid="'+v.id+'">Marcar como pagado</button>' + openBtn(v));
+      }).join('') + '</div>';
+    }
+    box.innerHTML = html;
+    wireTodo(box);
+    document.getElementById('btn-export-due').onclick = function(){
+      var rows = [['N° de seguimiento','Fecha','Cliente','Teléfono','Servicio','Total','Abonado','Saldo','Situación','Último mensaje']];
+      [['due','Atrasado'], ['next','Próximo']].forEach(function(g){
+        r[g[0]].forEach(function(v){ rows.push([v.trackingCode||'', v.date, v.clientName||'', v.phone||'', v.description||'', totalDue(v), receivedTotal(v), balanceOf(v), g[1], v.remindedAt||'']); });
+      });
+      saveCsv('cobranza-abreya-' + isoFromDate(new Date()) + '.csv', rowsToCsv(rows), document.getElementById('btn-export-due'), document.getElementById('due-hint'));
+    };
+  }
+
+  function openCollectSettings(){
+    openModal(
+      '<div class="modal-head"><h2>Datos bancarios y mensajes</h2><button class="icon-btn" id="m-close">✕</button></div>' +
+      '<div class="modal-body">' +
+        '<div class="field"><label>Datos bancarios (van en los mensajes y comprobantes)</label><textarea class="cfg" id="cfg-bank" rows="6">'+escapeHtml(bankText())+'</textarea></div>' +
+        '<div class="field"><label>Mensaje para cobrar un saldo</label><textarea class="cfg" id="cfg-cobro" rows="8">'+escapeHtml(state.settings.msgCobro || DEFAULT_COBRO)+'</textarea></div>' +
+        '<div class="field"><label>Mensaje para pedir abono (50%)</label><textarea class="cfg" id="cfg-abono" rows="8">'+escapeHtml(state.settings.msgAbono || DEFAULT_ABONO)+'</textarea></div>' +
+        '<div class="field-hint">Palabras que se reemplazan solas: {cliente} {servicio} {fecha} {codigo} {total} {abonado} {saldo} {abono} {detalle} {banco}</div>' +
+        '<div class="form-error" id="cfg-error">No se pudo guardar. Intenta de nuevo.</div>' +
+        '<div class="modal-actions"><button class="btn btn-ghost" id="cfg-reset">Mensajes originales</button><button class="btn btn-primary" id="m-save">Guardar</button></div>' +
+      '</div>');
+    document.getElementById('m-close').onclick = closeModal;
+    document.getElementById('cfg-reset').onclick = function(){
+      document.getElementById('cfg-cobro').value = DEFAULT_COBRO;
+      document.getElementById('cfg-abono').value = DEFAULT_ABONO;
+    };
+    document.getElementById('m-save').onclick = async function(){
+      var cobro = document.getElementById('cfg-cobro').value.trim(), abono = document.getElementById('cfg-abono').value.trim();
+      try{
+        await state.db.collection('meta').doc('ajustes').set({
+          bank: document.getElementById('cfg-bank').value.trim(),
+          msgCobro: cobro === DEFAULT_COBRO ? '' : cobro,
+          msgAbono: abono === DEFAULT_ABONO ? '' : abono
+        }, { merge: true });
+        closeModal();
+      }catch(err){ console.error(err); document.getElementById('cfg-error').classList.add('show'); }
+    };
+  }
+
+  /* ---------------- papelera ---------------- */
+  var TRASH_TYPES = { services:'Cita', quotes:'Cotización', technicians:'Técnico', purchases:'Compra o gasto', advances:'Adelanto' };
+  function trashLabel(col, id, v){
+    if(col === 'services') return (v.clientName||'') + ' · ' + fmtShortDate(v.date) + (v.trackingCode ? ' · ' + v.trackingCode : '') + ' · ' + formatCLP(v.amount);
+    if(col === 'quotes') return 'N° ' + id + ((v.client && v.client.name) ? ' · ' + v.client.name : '');
+    if(col === 'technicians') return v.name || '';
+    if(col === 'purchases') return (v.desc||'') + ' · ' + fmtShortDate(v.date) + ' · ' + formatCLP(v.net);
+    return (v.technician||'') + ' · ' + fmtShortDate(v.date) + ' · ' + formatCLP(v.amount);
+  }
+  // Mueve un registro a la papelera (se guarda la copia y se borra el original en una sola operación)
+  async function trashDoc(col, id){
+    var ref = state.db.collection(col).doc(id);
+    var snap = await ref.get();
+    if(!snap.exists) return;
+    var data = snap.data(), batch = state.db.firestore.batch();
+    batch.set(state.db.collection('trash').doc(), { col: col, origId: id, data: data, label: trashLabel(col, id, data), deletedAt: new Date().toISOString() });
+    batch.delete(ref);
+    await batch.commit();
+  }
+  // Devuelve un aviso si el registro tuvo que cambiar al restaurarse
+  async function restoreTrash(tid){
+    var tref = state.db.collection('trash').doc(tid);
+    var tsnap = await tref.get();
+    if(!tsnap.exists) return '';
+    var item = tsnap.data();
+    if(!TRASH_TYPES[item.col]) return '';
+    var data = Object.assign({}, item.data), id = item.origId, note = '';
+    var existing = await state.db.collection(item.col).doc(id).get();
+    if(existing.exists){
+      if(item.col === 'quotes'){
+        // El número ya lo usa otra cotización: se restaura con el siguiente número libre
+        var all = await state.db.collection('quotes').get(), max = 0;
+        all.docs.forEach(function(d){ var n = parseInt(d.id, 10); if(n > max) max = n; });
+        id = String(max + 1).padStart(4, '0');
+        data.num = id;
+        note = 'El N° ' + item.origId + ' ya está en uso: la cotización se restauró como N° ' + id + '.';
+      } else {
+        id = state.db.collection(item.col).doc().id;
+      }
+    }
+    // Si el pago al técnico que lo incluía ya no existe, vuelve a quedar pendiente
+    if(data.techPaymentId && !state.techPayments.has(data.techPaymentId)){ delete data.techPaymentId; delete data.techPaidAt; }
+    var batch = state.db.firestore.batch();
+    batch.set(state.db.collection(item.col).doc(id), data);
+    batch.delete(tref);
+    await batch.commit();
+    if(item.col === 'quotes' && window.AYApp && window.AYApp.reloadSaved) window.AYApp.reloadSaved();
+    return note;
+  }
+  async function openTrashModal(message){
+    openModal('<div class="modal-head"><h2>🗑 Papelera</h2><button class="icon-btn" id="m-close">✕</button></div><div class="modal-body" id="trash-body"><div class="field-hint">Cargando…</div></div>');
+    document.getElementById('m-close').onclick = closeModal;
+    var body = document.getElementById('trash-body'), items = [];
+    try{
+      var snap = await state.db.collection('trash').get();
+      items = snap.docs.map(function(d){ return Object.assign({ tid: d.id }, d.data()); });
+    }catch(err){ console.error(err); body.innerHTML = '<div class="field-hint">No se pudo leer la papelera. Intenta de nuevo.</div>'; return; }
+    items.sort(function(a, b){ return (b.deletedAt||'').localeCompare(a.deletedAt||''); });
+    body.innerHTML = (message ? '<div class="field-hint" style="color:var(--green-ink); font-weight:600;">'+escapeHtml(message)+'</div>' : '') +
+      (items.length ? items.map(function(it){
+        return '<div class="todo-item"><div class="ti-info"><b>'+escapeHtml(TRASH_TYPES[it.col] || it.col)+'</b><span>'+escapeHtml(it.label||'')+'</span><span>Eliminado '+agoText(isoFromDate(new Date(it.deletedAt)))+'</span></div>' +
+          '<div class="ti-actions"><button type="button" class="btn btn-primary btn-sm" data-restore="'+it.tid+'">↺ Restaurar</button>' +
+          '<button type="button" class="btn btn-danger btn-sm" data-purge="'+it.tid+'">Borrar para siempre</button></div></div>';
+      }).join('') : '<div class="field-hint">La papelera está vacía.</div>');
+    body.querySelectorAll('[data-restore]').forEach(function(b){
+      b.onclick = async function(){
+        b.disabled = true;
+        try{ var note = await restoreTrash(b.getAttribute('data-restore')); openTrashModal(note || 'Restaurado ✓'); }
+        catch(err){ console.error(err); b.disabled = false; alert('No se pudo restaurar. Intenta de nuevo.'); }
+      };
+    });
+    body.querySelectorAll('[data-purge]').forEach(function(b){
+      b.onclick = async function(){
+        if(!confirm('¿Borrar para siempre? Ya no se podrá recuperar.')) return;
+        try{ await state.db.collection('trash').doc(b.getAttribute('data-purge')).delete(); openTrashModal(); }
+        catch(err){ console.error(err); alert('No se pudo borrar. Intenta de nuevo.'); }
+      };
+    });
+  }
+  document.getElementById('btn-trash').onclick = function(){ openTrashModal(); };
+
+  /* ---------------- respaldo ---------------- */
+  var BACKUP_COLS = ['services','clients','technicians','purchases','advances','techPayments','quotes','glassTypes','conditions','settings','meta','trash'];
+  async function buildBackup(){
+    var out = { app: 'AbreYa', version: 1, exportedAt: new Date().toISOString(), collections: {} };
+    for(var i = 0; i < BACKUP_COLS.length; i++){
+      var snap = await state.db.collection(BACKUP_COLS[i]).get();
+      out.collections[BACKUP_COLS[i]] = snap.docs.map(function(d){ return { id: d.id, data: d.data() }; });
+    }
+    return out;
+  }
+  // Qué hay en el archivo que no esté en la cuenta: restaurar solo agrega, nunca pisa ni borra
+  async function missingFromBackup(backup){
+    var todo = [];
+    for(var i = 0; i < BACKUP_COLS.length; i++){
+      var col = BACKUP_COLS[i], list = backup.collections[col];
+      if(!Array.isArray(list) || !list.length) continue;
+      var snap = await state.db.collection(col).get();
+      var have = new Set(snap.docs.map(function(d){ return d.id; }));
+      list.forEach(function(x){ if(x && typeof x.id === 'string' && x.id && x.id.indexOf('/') < 0 && x.data && !have.has(x.id)) todo.push({ col: col, id: x.id, data: x.data }); });
+    }
+    return todo;
+  }
+  function openBackupModal(){
+    var last = state.settings.lastBackupAt;
+    openModal(
+      '<div class="modal-head"><h2>💾 Respaldo</h2><button class="icon-btn" id="m-close">✕</button></div>' +
+      '<div class="modal-body">' +
+        '<div class="field-hint">Descarga un archivo con tus citas, clientes, técnicos, compras, pagos y cotizaciones. Guárdalo en un lugar seguro: contiene datos de tus clientes.</div>' +
+        '<div class="field-hint">Último respaldo: <b>'+(last ? agoText(last) : 'nunca')+'</b></div>' +
+        '<button type="button" class="btn btn-primary btn-block" id="bk-download">⬇ Descargar respaldo</button>' +
+        '<div class="field"><label>Restaurar desde un archivo de respaldo</label><input type="file" id="bk-file" accept=".json,application/json"></div>' +
+        '<div class="field-hint">Solo recupera lo que falte: no reemplaza ni borra lo que ya tienes.</div>' +
+        '<div class="wa-hint" id="bk-msg" style="white-space:pre-line;" hidden></div>' +
+        '<div id="bk-confirm"></div>' +
+      '</div>');
+    document.getElementById('m-close').onclick = closeModal;
+    var msg = document.getElementById('bk-msg');
+    var say = function(t){ msg.textContent = t; msg.hidden = false; };
+    document.getElementById('bk-download').onclick = async function(){
+      var btn = document.getElementById('bk-download');
+      btn.disabled = true; say('Preparando el respaldo…');
+      try{
+        var data = await buildBackup();
+        var name = 'respaldo-abreya-' + isoFromDate(new Date()) + '.json';
+        var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        await state.db.collection('meta').doc('ajustes').set({ lastBackupAt: isoFromDate(new Date()) }, { merge: true });
+        say('Descargado: ' + name + ' (' + data.collections.services.length + ' citas, ' + data.collections.quotes.length + ' cotizaciones).');
+      }catch(err){ console.error(err); say('No se pudo generar el respaldo. Revisa tu conexión e intenta de nuevo.'); }
+      btn.disabled = false;
+    };
+    document.getElementById('bk-file').onchange = async function(e){
+      var file = e.target.files && e.target.files[0];
+      var slot = document.getElementById('bk-confirm');
+      slot.innerHTML = '';
+      if(!file) return;
+      say('Revisando el archivo…');
+      var todo;
+      try{
+        var backup = JSON.parse(await file.text());
+        if(!backup || backup.app !== 'AbreYa' || !backup.collections) throw new Error('formato');
+        todo = await missingFromBackup(backup);
+      }catch(err){ console.error(err); say('Ese archivo no es un respaldo válido de AbreYa.'); return; }
+      if(!todo.length){ say('No falta nada: todo lo del respaldo ya está en tu cuenta.'); return; }
+      var count = {};
+      todo.forEach(function(x){ count[x.col] = (count[x.col]||0) + 1; });
+      var names = { services:'citas', clients:'clientes', technicians:'técnicos', purchases:'compras', advances:'adelantos', techPayments:'pagos a técnicos', quotes:'cotizaciones', glassTypes:'tipos de vidrio', conditions:'condiciones', settings:'ajustes', meta:'contadores y configuración', trash:'elementos de la papelera' };
+      say('Se va a recuperar:\n' + Object.keys(count).map(function(k){ return '• ' + names[k] + ': ' + count[k]; }).join('\n'));
+      slot.innerHTML = '<div class="confirm-box"><span>¿Recuperar estos registros? Si borraste alguno a propósito, también volverá.</span><button type="button" class="btn btn-primary btn-sm" id="bk-run">Recuperar</button></div>';
+      document.getElementById('bk-run').onclick = async function(){
+        slot.innerHTML = '';
+        say('Recuperando…');
+        try{
+          // de a uno: las cotizaciones con imágenes son pesadas para escribirlas en bloque
+          for(var i = 0; i < todo.length; i++) await state.db.collection(todo[i].col).doc(todo[i].id).set(todo[i].data);
+          if(window.AYApp && window.AYApp.reloadSaved) window.AYApp.reloadSaved();
+          say('Listo ✓ Recuperado: ' + todo.length + (todo.length === 1 ? ' registro.' : ' registros.'));
+        }catch(err){ console.error(err); say('No se terminó de recuperar. Vuelve a elegir el archivo para continuar.'); }
+      };
+    };
+  }
+  document.getElementById('btn-backup').onclick = openBackupModal;
+
+  /* ---------------- abonos ---------------- */
+  var PAY_METHODS = { transferencia:'Transferencia', efectivo:'Efectivo', debito:'Débito', credito:'Crédito', otro:'Otro' };
+  function payMethodOptions(selected){
+    return Object.keys(PAY_METHODS).map(function(k){ return '<option value="'+k+'"'+(k===selected?' selected':'')+'>'+PAY_METHODS[k]+'</option>'; }).join('');
+  }
+  function depositsList(v){ return Array.isArray(v.deposits) ? v.deposits : []; }
+  function depositsTotal(v){ return depositsList(v).reduce(function(a,d){ return a + Math.max(0, Number(d.amount)||0); }, 0); }
+  // Efectivo que tiene el técnico: el registrado como "efectivo recibido" + abonos en efectivo que él recibió
+  function techCash(v){
+    return Math.max(0, Number(v.cashAmount)||0) + depositsList(v).reduce(function(a,d){
+      return a + (d.method === 'efectivo' && d.byTech ? Math.max(0, Number(d.amount)||0) : 0);
+    }, 0);
+  }
+  // Total que debe pagar el cliente (con IVA cuando la factura es por monto neto)
+  function totalDue(v){ var iv = ivaOf(v); return iv ? iv.total : (Number(v.amount)||0); }
+  // Todo lo que el cliente ya entregó: abonos + efectivo que recibió el técnico
+  function receivedTotal(v){ return depositsTotal(v) + Math.max(0, Number(v.cashAmount)||0); }
+  // Lo ya cobrado: todo si está marcado como pagado; si no, lo recibido (sin pasar del total)
+  function collectedOf(v, total){ return v.paymentStatus === 'pagado' ? total : Math.min(total, receivedTotal(v)); }
+  function balanceOf(v){ return v.paymentStatus === 'pagado' ? 0 : Math.max(0, totalDue(v) - receivedTotal(v)); }
+  function payPillHtml(v){
+    if(v.ghost) return '<span class="status-pill indefinido">👻 Indefinido</span>';
+    return '<span class="status-pill '+(v.paymentStatus==='pagado'?'pagado':'pendiente')+'">'+(v.paymentStatus==='pagado'?'Pagado':'Pendiente')+'</span>';
+  }
+  function ghostServices(){
+    var out = [];
+    state.services.forEach(function(v,id){ if(v.ghost) out.push(Object.assign({id:id}, v)); });
+    out.sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+    return out;
+  }
+  function ghostsOfMonth(prefix){ return ghostServices().filter(function(v){ return ymOf(v.date) === prefix; }); }
+  // Aviso para Finanzas e Informe: qué quedó fuera de las cifras del mes
+  function ghostNoteText(prefix){
+    var list = ghostsOfMonth(prefix);
+    if(!list.length) return '';
+    var amount = list.reduce(function(a,v){ return a + (Number(v.amount)||0); }, 0);
+    var dep = list.reduce(function(a,v){ return a + depositsTotal(v); }, 0);
+    var spent = list.reduce(function(a,v){ return a + expensesTotal(v); }, 0);
+    return '👻 ' + list.length + (list.length===1 ? ' servicio indefinido' : ' servicios indefinidos') + ' por ' + formatCLP(amount) +
+      ' no se ' + (list.length===1 ? 'suma' : 'suman') + '.' + (dep ? ' Tampoco sus abonos (' + formatCLP(dep) + ').' : '') +
+      (spent ? ' Sus gastos (' + formatCLP(spent) + ') sí cuentan como gasto.' : '');
+  }
+  function openGhostList(){
+    var list = ghostServices();
+    openModal(
+      '<div class="modal-head"><h2>👻 Indefinidos</h2><button class="icon-btn" id="m-close">✕</button></div>' +
+      '<div class="modal-body" style="display:flex; flex-direction:column; gap:8px;">' +
+        '<div class="field-hint">Visitas sin servicio concretado. No suman en cantidad de servicios ni en montos. Toca uno para reactivarlo o editarlo.</div>' +
+        (list.length ? list.map(function(s){
+          var dep = depositsTotal(s);
+          return '<button type="button" class="service-card ghost" data-id="'+s.id+'" style="padding:10px 13px;">' +
+            '<div class="service-time" style="width:76px;"><span class="t mono" style="font-size:12.5px;">'+fmtShortDate(s.date)+'</span></div>' +
+            '<div class="service-body"><div class="service-client" style="font-size:13px;">'+escapeHtml(s.clientName||'Sin nombre')+'</div><div class="service-desc" style="font-size:12px;">'+escapeHtml(s.description||'')+'</div></div>' +
+            '<div class="service-right"><span class="amount" style="font-size:13px;">'+formatCLP(s.amount)+'</span>'+(dep?'<span class="card-exp">Abono '+formatCLP(dep)+'</span>':'')+'</div>' +
+          '</button>';
+        }).join('') : '<div class="field-hint">No hay servicios indefinidos.</div>') +
+      '</div>');
+    document.getElementById('m-close').onclick = closeModal;
+    modal.querySelectorAll('[data-id]').forEach(function(el){ el.onclick = function(){ openDetail(el.getAttribute('data-id')); }; });
   }
 
   /* ---------------- derived data ---------------- */
   // Filtro por estado: all | done (realizados) | paid (cobrados) | unpaid (por cobrar)
   function statusMatches(v, f){
+    if(f==='ghost') return !!v.ghost;
+    if(v.ghost) return !f || f==='all';
     if(f==='done') return !!v.completed;
     if(f==='paid') return v.paymentStatus==='pagado';
     if(f==='unpaid') return v.paymentStatus!=='pagado';
@@ -3812,11 +4438,12 @@ Correo Avisos: abreya.chile@gmail.com`;
     state.technicians.forEach(function(t){ if(t.name) pctByTech[t.name] = Number(t.commissionPct)||0; });
     var income = 0, paid = 0, pending = 0, commission = 0, soldNet = 0, profitPending = 0;
     state.services.forEach(function(v){
-      if(ymOf(v.date) !== prefix) return;
+      if(v.ghost || ymOf(v.date) !== prefix) return;
       var iv = ivaOf(v), total = iv ? iv.total : (Number(v.amount)||0);
       income += total;
       soldNet += serviceNet(v);
-      if(v.paymentStatus === 'pagado') paid += total; else pending += total;
+      var got = collectedOf(v, total);
+      paid += got; pending += total - got;
       var pct = pctByTech[v.technician] || 0;
       var svcCommission = pct ? Math.round(Math.max(0, (Number(v.amount)||0) - expensesTotal(v)) * pct / 100) : 0;
       commission += svcCommission;
@@ -3905,7 +4532,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   function blockConflict(b){
     var bs = toMin(b.time), be = bs + (Number(b.durationMin) || 60), hit = null;
     state.services.forEach(function(v){
-      if(hit || v.date !== b.date || !v.time) return;
+      if(hit || v.ghost || v.date !== b.date || !v.time) return;
       var ss = toMin(v.time);
       if(ss < be && ss + 60 > bs) hit = v;
     });
@@ -4048,7 +4675,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   function daysWithServiceInMonth(y,m){
     var set = new Set();
     var prefix = monthKey(y,m);
-    state.services.forEach(function(v){ if((v.date||'').slice(0,7)===prefix && statusMatches(v, state.filter)) set.add(v.date); });
+    state.services.forEach(function(v){ if((v.date||'').slice(0,7)===prefix && statusMatches(v, state.filter) && (!v.ghost || state.filter==='ghost')) set.add(v.date); });
     return set;
   }
   function servicesForTechnician(name){
@@ -4109,10 +4736,16 @@ Correo Avisos: abreya.chile@gmail.com`;
     );
     if(s.quoteNumber) lines.push('• *Cotización:* ' + s.quoteNumber);
     lines.push('• *Monto:* ' + formatCLP(s.amount));
+    if(receivedTotal(s) > 0 && s.paymentStatus !== 'pagado') lines.push('• *Abonado:* ' + formatCLP(receivedTotal(s)) + ' · *Saldo por cobrar:* ' + formatCLP(balanceOf(s)));
     if(s.notes) lines.push('• *Notas:* ' + s.notes);
     return lines.join('\n');
   }
   function clientWaMessage(s){
+    if(s.ghost){
+      return 'Hola ' + s.clientName + ', le escribimos de *AbreYa Cerrajería*.\n\n' +
+        'Queríamos saber si pudo evaluar el servicio: ' + s.description + '.\n\n' +
+        'Quedamos atentos para coordinarlo cuando le acomode. ¡Gracias!';
+    }
     return 'Hola ' + s.clientName + ', le escribimos de *AbreYa Cerrajería*.\n\n' +
       'Le confirmamos su servicio agendado para el ' + serviceDateLabel(s) + ' a las ' + s.time + ', en ' + s.address + '.\n\n' +
       'Servicio: ' + s.description + '.\n\n' +
@@ -4204,10 +4837,10 @@ Correo Avisos: abreya.chile@gmail.com`;
     var prefix = monthKey(state.calYear, state.calMonth);
     var count=0, pending=0, paid=0, spent=0;
     state.services.forEach(function(v){
-      if((v.date||'').slice(0,7)!==prefix) return;
+      if(v.ghost || (v.date||'').slice(0,7)!==prefix) return;
       count++;
-      if(v.paymentStatus==='pagado') paid += Number(v.amount)||0;
-      else pending += Number(v.amount)||0;
+      var amt = totalDue(v), got = collectedOf(v, amt);
+      paid += got; pending += amt - got;
       spent += expensesTotal(v);
     });
     var res = monthResult(prefix);
@@ -4231,6 +4864,11 @@ Correo Avisos: abreya.chile@gmail.com`;
     document.getElementById('sum-count').textContent = count;
     document.getElementById('sum-pending').textContent = formatCLP(pending);
     document.getElementById('sum-paid').textContent = formatCLP(paid);
+    var nGhost = ghostServices().length, gRow = document.getElementById('sum-ghost-row');
+    document.getElementById('sum-ghost').textContent = nGhost;
+    gRow.hidden = !nGhost;
+    gRow.onclick = openGhostList;
+    gRow.onkeydown = function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openGhostList(); } };
   }
 
   /* ---------------- render: agenda (day / week / month) ---------------- */
@@ -4243,7 +4881,7 @@ Correo Avisos: abreya.chile@gmail.com`;
       el.querySelectorAll('[data-wa]').forEach(function(a){
         a.addEventListener('click', function(e){ e.stopPropagation(); });
       });
-      var toggle = el.querySelector('.done-toggle');
+      var toggle = el.querySelector('button.done-toggle');
       if(toggle){
         toggle.addEventListener('click', function(e){
           e.stopPropagation();
@@ -4254,9 +4892,10 @@ Correo Avisos: abreya.chile@gmail.com`;
   }
 
   function serviceCardHtml(s){
-    var done = !!s.completed;
-    return '<div class="service-card'+(done?' is-done':'')+(s.assignedTo?' assigned':'')+'" data-id="'+s.id+'" tabindex="0" role="button" aria-label="Ver detalle del servicio de '+escapeHtml(s.clientName||'')+'">' +
-      '<button type="button" class="done-toggle'+(done?' checked':'')+'" title="'+(done?'Marcar como pendiente':'Marcar como realizado')+'">'+DONE_ICON+'</button>' +
+    var done = !!s.completed, ghost = !!s.ghost, dep = depositsTotal(s);
+    return '<div class="service-card'+(done?' is-done':'')+(s.assignedTo?' assigned':'')+(ghost?' ghost':'')+'" data-id="'+s.id+'" tabindex="0" role="button" aria-label="Ver detalle del servicio de '+escapeHtml(s.clientName||'')+'">' +
+      (ghost ? '<span class="done-toggle ghost-mark" title="Indefinido">👻</span>'
+             : '<button type="button" class="done-toggle'+(done?' checked':'')+'" title="'+(done?'Marcar como pendiente':'Marcar como realizado')+'">'+DONE_ICON+'</button>') +
       '<div class="service-time"><span class="t mono">'+escapeHtml(s.time||'--:--')+'</span>' +
         (s.technician ? '<span class="tech">'+escapeHtml(s.technician)+'</span>' : '') +
       '</div>' +
@@ -4267,12 +4906,15 @@ Correo Avisos: abreya.chile@gmail.com`;
       '</div>' +
       '<div class="service-right">' +
         '<span class="amount">'+formatCLP(s.amount)+'</span>' +
+        (s.invoiced && s.ivaMode==='neto' && !ghost ? '<span class="card-exp">+ IVA = '+formatCLP(totalDue(s))+'</span>' : '') +
         (expensesTotal(s)>0 ? '<span class="card-exp">Gastos '+formatCLP(expensesTotal(s))+'</span>' : '') +
         (s.invoiced ? '<span class="card-exp">🧾 Factura '+escapeHtml(s.invoiceNumber||'emitida')+'</span>' : '') +
         (Number(s.cashAmount)>0 ? '<span class="card-exp">💵 Efectivo '+formatCLP(s.cashAmount)+'</span>' : '') +
-        '<span class="status-pill '+(s.paymentStatus==='pagado'?'pagado':'pendiente')+'">'+(s.paymentStatus==='pagado'?'Pagado':'Pendiente')+'</span>' +
+        (dep>0 ? '<span class="card-exp">💳 Abono '+formatCLP(dep)+'</span>' : '') +
+        (!ghost && s.paymentStatus!=='pagado' && receivedTotal(s)>0 ? '<span class="card-exp">Saldo '+formatCLP(balanceOf(s))+'</span>' : '') +
+        payPillHtml(s) +
         (s.assignedTo ? '<span class="status-pill asignado">🔒 Asignado a '+escapeHtml(s.assignedTo)+'</span>' : '') +
-        '<div class="wa-row">'+waTechButton(s,'wa-btn')+waClientButton(s,'wa-btn')+'</div>' +
+        '<div class="wa-row">'+(ghost ? '' : waTechButton(s,'wa-btn'))+waClientButton(s,'wa-btn')+'</div>' +
       '</div>' +
     '</div>';
   }
@@ -4301,8 +4943,10 @@ Correo Avisos: abreya.chile@gmail.com`;
 
     var items = servicesInRange(rangeStart, rangeEnd);
     var pending=0, paid=0;
-    items.forEach(function(s){ if(s.paymentStatus==='pagado') paid += Number(s.amount)||0; else pending += Number(s.amount)||0; });
-    var chips = '<span class="chip"><span class="dot" style="background:var(--accent)"></span>' + items.length + (items.length===1?' cita':' citas') + '</span>';
+    var real = items.filter(function(s){ return !s.ghost; }), nGhost = items.length - real.length;
+    real.forEach(function(s){ var amt = totalDue(s), got = collectedOf(s, amt); paid += got; pending += amt - got; });
+    var chips = '<span class="chip"><span class="dot" style="background:var(--accent)"></span>' + real.length + (real.length===1?' cita':' citas') + '</span>';
+    if(nGhost) chips += '<span class="chip ghost">👻 ' + nGhost + (nGhost===1?' indefinido':' indefinidos') + '</span>';
     if(pending>0) chips += '<span class="chip amber"><span class="dot"></span>Por cobrar <span class="val">'+formatCLP(pending)+'</span></span>';
     if(paid>0) chips += '<span class="chip green"><span class="dot"></span>Cobrado <span class="val">'+formatCLP(paid)+'</span></span>';
     var nBlocks = 0;
@@ -4351,8 +4995,8 @@ Correo Avisos: abreya.chile@gmail.com`;
         '</button>' +
         '<div class="week-col-body">' +
         ((items.length===0 && wblocks.length===0) ? '<div class="week-col-empty">—</div>' : items.map(function(s){
-          return '<button type="button" class="wchip'+(s.completed?' is-done':'')+(s.assignedTo?' assigned':'')+' '+(s.paymentStatus==='pagado'?'pagado':'pendiente')+'" data-id="'+s.id+'">' +
-            '<span class="wchip-time">'+escapeHtml(s.time||'')+'</span><span class="wchip-name">'+escapeHtml(s.clientName||'')+'</span>' +
+          return '<button type="button" class="wchip'+(s.completed?' is-done':'')+(s.assignedTo?' assigned':'')+' '+(s.ghost?'ghost':(s.paymentStatus==='pagado'?'pagado':'pendiente'))+'" data-id="'+s.id+'">' +
+            '<span class="wchip-time">'+escapeHtml(s.time||'')+'</span><span class="wchip-name">'+(s.ghost?'👻 ':'')+escapeHtml(s.clientName||'')+'</span>' +
           '</button>';
         }).join('') + wblocks.map(function(b){
           return '<button type="button" class="wchip block'+(b._st==='pendiente'?' pending':'')+'" data-block="'+b.id+'"><span class="wchip-time">'+escapeHtml(b.time||'')+'</span><span class="wchip-name">'+(b._st==='pendiente'?'⏳ Solicitud':'🔒 Asignado')+(b.amount>0?' '+formatCLP(b.amount):'')+'</span></button>';
@@ -4392,9 +5036,9 @@ Correo Avisos: abreya.chile@gmail.com`;
       }
       var items = servicesForDate(c.iso);
       var mblocks = blocksForDate(c.iso);
-      var cls = 'month-cell'+(c.iso===todayIso?' today':'')+(c.iso===state.selectedDate?' selected':'')+((items.length||mblocks.length)?' has-items':'');
+      var cls = 'month-cell'+(c.iso===todayIso?' today':'')+(c.iso===state.selectedDate?' selected':'')+((items.some(function(x){ return !x.ghost; })||mblocks.length)?' has-items':'')+(items.some(function(x){ return x.ghost; })?' has-ghost':'');
       var chipList = items.map(function(s){
-        return '<button type="button" class="month-chip'+(s.completed?' is-done':'')+(s.assignedTo?' assigned':'')+' '+(s.paymentStatus==='pagado'?'pagado':'pendiente')+'" data-id="'+s.id+'">'+escapeHtml((s.time?s.time+' ':'')+ (s.clientName||''))+'</button>';
+        return '<button type="button" class="month-chip'+(s.completed?' is-done':'')+(s.assignedTo?' assigned':'')+' '+(s.ghost?'ghost':(s.paymentStatus==='pagado'?'pagado':'pendiente'))+'" data-id="'+s.id+'">'+escapeHtml((s.ghost?'👻 ':'')+(s.time?s.time+' ':'')+ (s.clientName||''))+'</button>';
       }).concat(mblocks.map(function(b){
         return '<button type="button" class="month-chip block'+(b._st==='pendiente'?' pending':'')+'" data-block="'+b.id+'">'+escapeHtml((b.time?b.time+' ':'')+(b._st==='pendiente'?'⏳ Solicitud':'🔒 Asignado')+(b.amount>0?' '+formatCLP(b.amount):''))+'</button>';
       }));
@@ -4475,10 +5119,10 @@ Correo Avisos: abreya.chile@gmail.com`;
     var history = servicesForClient(state.activeClientId);
     var histHtml = history.length ? history.map(function(s){
       var d = dateFromISO(s.date);
-      return '<button class="service-card" data-id="'+s.id+'" style="padding:10px 13px;">' +
+      return '<button class="service-card'+(s.ghost?' ghost':'')+'" data-id="'+s.id+'" style="padding:10px 13px;">' +
         '<div class="service-time" style="width:76px;"><span class="t mono" style="font-size:12.5px;">'+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+'</span><span class="tech">'+escapeHtml(s.time||'')+'</span></div>' +
         '<div class="service-body"><div class="service-desc" style="font-size:13px; color:var(--ink);">'+escapeHtml(s.description||'')+(s.trackingCode?'<span class="track-code">'+escapeHtml(s.trackingCode)+'</span>':'')+'</div></div>' +
-        '<div class="service-right"><span class="amount" style="font-size:13px;">'+formatCLP(s.amount)+'</span><span class="status-pill '+(s.paymentStatus==='pagado'?'pagado':'pendiente')+'">'+(s.paymentStatus==='pagado'?'Pagado':'Pendiente')+'</span></div>' +
+        '<div class="service-right"><span class="amount" style="font-size:13px;">'+formatCLP(s.amount)+'</span>'+payPillHtml(s)+'</div>' +
       '</button>';
     }).join('') : '<div class="field-hint">Sin servicios registrados aún.</div>';
 
@@ -4490,7 +5134,7 @@ Correo Avisos: abreya.chile@gmail.com`;
         '<div class="k">Dirección</div><div class="v">'+(c.address ? '<a href="'+mapsUrl(c.address)+'" target="_blank" rel="noopener">'+escapeHtml(c.address)+' ↗</a>' : '—')+'</div>' +
         '<div class="k">Cliente desde</div><div class="v">'+(c.createdAt ? new Date(c.createdAt).toLocaleDateString('es-CL') : '—')+'</div>' +
       '</div>' +
-      '<div class="client-history"><h3>Historial de servicios ('+history.length+')</h3>'+histHtml+'</div>' +
+      '<div class="client-history"><h3>Historial de servicios ('+history.filter(function(x){ return !x.ghost; }).length+')</h3>'+histHtml+'</div>' +
     '</div>';
 
     document.getElementById('client-new-appt').onclick = function(){
@@ -4539,10 +5183,10 @@ Correo Avisos: abreya.chile@gmail.com`;
     var history = servicesForTechnician(t.name);
     var histHtml = history.length ? history.map(function(s){
       var d = dateFromISO(s.date);
-      return '<button class="service-card" data-id="'+s.id+'" style="padding:10px 13px;">' +
+      return '<button class="service-card'+(s.ghost?' ghost':'')+'" data-id="'+s.id+'" style="padding:10px 13px;">' +
         '<div class="service-time" style="width:76px;"><span class="t mono" style="font-size:12.5px;">'+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+'</span><span class="tech">'+escapeHtml(s.time||'')+'</span></div>' +
         '<div class="service-body"><div class="service-client" style="font-size:13px;">'+escapeHtml(s.clientName||'')+(s.trackingCode?'<span class="track-code">'+escapeHtml(s.trackingCode)+'</span>':'')+'</div><div class="service-desc" style="font-size:12px;">'+escapeHtml(s.description||'')+'</div></div>' +
-        '<div class="service-right"><span class="amount" style="font-size:13px;">'+formatCLP(s.amount)+'</span><span class="status-pill '+(s.paymentStatus==='pagado'?'pagado':'pendiente')+'">'+(s.paymentStatus==='pagado'?'Pagado':'Pendiente')+'</span></div>' +
+        '<div class="service-right"><span class="amount" style="font-size:13px;">'+formatCLP(s.amount)+'</span>'+payPillHtml(s)+'</div>' +
       '</button>';
     }).join('') : '<div class="field-hint">Sin servicios asignados aún.</div>';
 
@@ -4559,7 +5203,7 @@ Correo Avisos: abreya.chile@gmail.com`;
         '<div class="k">Técnico desde</div><div class="v">'+(t.createdAt ? new Date(t.createdAt).toLocaleDateString('es-CL') : '—')+'</div>' +
       '</div>' +
       '<div id="tech-del-slot"></div>' +
-      '<div class="client-history"><h3>Servicios asignados ('+history.length+')</h3>'+histHtml+'</div>' +
+      '<div class="client-history"><h3>Servicios asignados ('+history.filter(function(x){ return !x.ghost; }).length+')</h3>'+histHtml+'</div>' +
       '<div class="button-row">' +
         '<button class="btn btn-soft btn-sm" id="tech-pagos">Ver pagos de este técnico</button>' +
         '<button class="btn btn-danger btn-sm" id="tech-delete">Eliminar técnico</button>' +
@@ -4584,7 +5228,7 @@ Correo Avisos: abreya.chile@gmail.com`;
         '<span style="display:flex; gap:8px;"><button class="btn btn-ghost btn-sm" id="tech-cancel-del">Cancelar</button><button class="btn btn-danger btn-sm" id="tech-confirm-del">Eliminar</button></span></div>';
       document.getElementById('tech-cancel-del').onclick = function(){ document.getElementById('tech-del-slot').innerHTML=''; };
       document.getElementById('tech-confirm-del').onclick = async function(){
-        await state.db.collection('technicians').doc(state.activeTechId).delete();
+        await trashDoc('technicians', state.activeTechId);
         state.activeTechId = null;
       };
     };
@@ -4741,20 +5385,22 @@ Correo Avisos: abreya.chile@gmail.com`;
     /* ---- A) Servicios del mes (por fecha del servicio) ---- */
     var items = [];
     state.services.forEach(function(v,id){
-      if((v.date||'').slice(0,7)===prefix && statusMatches(v,f)) items.push(Object.assign({id:id}, v));
+      if(!v.ghost && (v.date||'').slice(0,7)===prefix && statusMatches(v,f)) items.push(Object.assign({id:id}, v));
     });
     items.sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
     var billed=0, spent=0, paid=0, pending=0, uninvoicedAmt=0, soldNet=0;
     items.forEach(function(s){
       var a = Number(s.amount)||0;
       billed += a; spent += expensesTotal(s);
-      if(s.paymentStatus==='pagado') paid += a; else pending += a;
+      var tot = totalDue(s), got = collectedOf(s, tot); paid += got; pending += tot - got;
       if(!s.invoiced) uninvoicedAmt += a;
       soldNet += serviceNet(s);
     });
     var net = billed - spent;
 
     html += '<div class="pay-summary"><h3 style="margin:0; font-size:16px; font-family:var(--font-display);">Servicios de '+monthLabel(prefix)+' <span class="fin-note">(por fecha del servicio)</span></h3>';
+    var gNote = ghostNoteText(prefix);
+    if(gNote) html += '<div class="fin-note">'+gNote+'</div>';
     if(items.length===0){
       html += '<div class="empty-state"><div class="glyph">🧾</div><div class="msg">No hay servicios para este mes y filtro.</div></div></div>';
     } else {
@@ -4777,6 +5423,7 @@ Correo Avisos: abreya.chile@gmail.com`;
           '<td>'+escapeHtml(s.clientName||'')+(s.trackingCode?' <span class="mono" style="color:var(--ink-faint)">'+escapeHtml(s.trackingCode)+'</span>':'')+
             '<div class="fin-exp">'+escapeHtml(s.description||'')+'</div>' +
             (exps.length ? '<div class="fin-exp">Gastos: '+exps.map(function(e){ return escapeHtml(e.desc)+' '+formatCLP(expParts(e).gross); }).join(' · ')+'</div>' : '') +
+            (depositsTotal(s)>0 ? '<div class="fin-exp">Abonos: '+depositsList(s).map(function(x){ return formatCLP(x.amount)+' '+(PAY_METHODS[x.method]||x.method||''); }).map(escapeHtml).join(' · ')+'</div>' : '') +
           '</td>' +
           '<td class="mono">'+(s.invoiced ? escapeHtml(s.invoiceNumber||'Sí') : '—')+'</td>' +
           '<td class="mono">'+formatCLP(s.amount)+'</td><td class="mono">'+formatCLP(expensesTotal(s))+'</td>' +
@@ -4838,15 +5485,16 @@ Correo Avisos: abreya.chile@gmail.com`;
 
     var csvServ = document.getElementById('btn-export-fin');
     if(csvServ) csvServ.onclick = function(){
-      var rows = [['N° de seguimiento','Fecha','Cliente','Descripción','Monto','Gastos pagados','Queda','Estado de cobro','Realizado','Factura emitida','N° de factura','Detalle de gastos']];
+      var rows = [['N° de seguimiento','Fecha','Cliente','Descripción','Monto','Gastos pagados','Queda','Estado de cobro','Realizado','Factura emitida','N° de factura','Detalle de gastos','Abonado','Detalle de abonos']];
       items.forEach(function(s){
         var exps = Array.isArray(s.expenses) ? s.expenses : [];
         rows.push([s.trackingCode||'', s.date, s.clientName||'', s.description||'', Number(s.amount)||0, expensesTotal(s),
           (Number(s.amount)||0) - expensesTotal(s), s.paymentStatus==='pagado'?'Pagado':'Pendiente', s.completed?'Sí':'No',
           s.invoiced?'Sí':'No', s.invoiceNumber||'',
-          exps.map(function(e){ return e.desc+': '+expParts(e).gross; }).join(' | ')]);
+          exps.map(function(e){ return e.desc+': '+expParts(e).gross; }).join(' | '), depositsTotal(s),
+          depositsList(s).map(function(x){ return (x.date||'')+' '+(PAY_METHODS[x.method]||x.method||'')+': '+x.amount; }).join(' | ')]);
       });
-      rows.push(['','','','Total', billed, spent, net, '', '', '', '', '']);
+      rows.push(['','','','Total', billed, spent, net, '', '', '', '', '', items.reduce(function(a,s){ return a + depositsTotal(s); }, 0), '']);
       saveCsv('servicios-abreya-'+prefix+'.csv', rowsToCsv(rows), csvServ, document.getElementById('fin-hint'));
     };
     document.getElementById('btn-export-iva').onclick = function(){
@@ -4921,11 +5569,11 @@ Correo Avisos: abreya.chile@gmail.com`;
     if(isEdit){
       document.getElementById('m-delete').onclick = function(){
         document.getElementById('m-confirm-slot').innerHTML =
-          '<div class="confirm-box"><span>¿Eliminar esta compra? No se puede deshacer.</span>' +
+          '<div class="confirm-box"><span>¿Eliminar esta compra? Irá a la papelera y la puedes recuperar.</span>' +
           '<span style="display:flex; gap:8px;"><button class="btn btn-ghost btn-sm" id="m-cancel-del">Cancelar</button><button class="btn btn-danger btn-sm" id="m-confirm-del">Eliminar</button></span></div>';
         document.getElementById('m-cancel-del').onclick = function(){ document.getElementById('m-confirm-slot').innerHTML = ''; };
         document.getElementById('m-confirm-del').onclick = async function(){
-          try{ await state.db.collection('purchases').doc(existing.id).delete(); closeModal(); }
+          try{ await trashDoc('purchases', existing.id); closeModal(); }
           catch(err){ console.error(err); alert('No se pudo eliminar la compra. Intenta de nuevo.'); }
         };
       };
@@ -5093,11 +5741,11 @@ Correo Avisos: abreya.chile@gmail.com`;
     if(isEdit){
       document.getElementById('m-delete').onclick = function(){
         document.getElementById('m-confirm-slot').innerHTML =
-          '<div class="confirm-box"><span>¿Eliminar este adelanto? No se puede deshacer.</span>' +
+          '<div class="confirm-box"><span>¿Eliminar este adelanto? Irá a la papelera y lo puedes recuperar.</span>' +
           '<span style="display:flex; gap:8px;"><button class="btn btn-ghost btn-sm" id="m-cancel-del">Cancelar</button><button class="btn btn-danger btn-sm" id="m-confirm-del">Eliminar</button></span></div>';
         document.getElementById('m-cancel-del').onclick = function(){ document.getElementById('m-confirm-slot').innerHTML = ''; };
         document.getElementById('m-confirm-del').onclick = async function(){
-          try{ await state.db.collection('advances').doc(existing.id).delete(); closeModal(); }
+          try{ await trashDoc('advances', existing.id); closeModal(); }
           catch(err){ console.error(err); alert('No se pudo eliminar el adelanto. Intenta de nuevo.'); }
         };
       };
@@ -5325,7 +5973,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   }
   function monthStats(prefix){
     var r = monthResult(prefix), count = 0;
-    state.services.forEach(function(v){ if(ymOf(v.date) === prefix) count++; });
+    state.services.forEach(function(v){ if(!v.ghost && ymOf(v.date) === prefix) count++; });
     return { count: count, income: r.income, soldNet: r.soldNet, spent: r.svcSpent + r.genSpent,
              commission: r.commission, profit: r.profit, avg: count ? Math.round(r.income / count) : 0 };
   }
@@ -5451,7 +6099,7 @@ Correo Avisos: abreya.chile@gmail.com`;
 
     /* --- servicios del mes --- */
     var svcs = [];
-    state.services.forEach(function(v, id){ if(ymOf(v.date) === prefix) svcs.push(Object.assign({ id: id }, v)); });
+    state.services.forEach(function(v, id){ if(!v.ghost && ymOf(v.date) === prefix) svcs.push(Object.assign({ id: id }, v)); });
     svcs.sort(function(a, b){ return (a.date + (a.time||'')).localeCompare(b.date + (b.time||'')); });
     var tot = { amount:0, spent:0, comm:0, left:0 };
     var svcRows = svcs.map(function(v){
@@ -5467,7 +6115,7 @@ Correo Avisos: abreya.chile@gmail.com`;
         '<td>' + escapeHtml(v.technician || '—') + '</td>' +
         '<td class="n">' + formatCLP(amount) + '</td><td class="n">' + formatCLP(spent) + '</td><td class="n">' + formatCLP(comm) + '</td>' +
         '<td class="n"><b>' + formatNet(left) + '</b></td>' +
-        '<td>' + (v.paymentStatus === 'pagado' ? 'Cobrado' : 'Por cobrar') + (v.completed ? '' : '<div class="rep-sub">no realizado</div>') + '</td></tr>';
+        '<td>' + (v.paymentStatus === 'pagado' ? 'Cobrado' : 'Por cobrar' + (receivedTotal(v) > 0 ? '<div class="rep-sub">abonó ' + formatCLP(receivedTotal(v)) + '</div>' : '')) + (v.completed ? '' : '<div class="rep-sub">no realizado</div>') + '</td></tr>';
     }).join('');
 
     /* --- compras y gastos generales --- */
@@ -5577,6 +6225,7 @@ Correo Avisos: abreya.chile@gmail.com`;
       (svcs.length ? '<table class="rep-t"><thead><tr><th>Fecha</th><th>Cliente / servicio</th><th>Técnico</th><th class="n">Monto</th><th class="n">Gastos</th><th class="n">Comisión</th><th class="n">Queda</th><th>Cobro</th></tr></thead><tbody>' + svcRows +
         '</tbody><tfoot><tr><td></td><td>Total</td><td></td><td class="n">' + formatCLP(tot.amount) + '</td><td class="n">' + formatCLP(tot.spent) + '</td><td class="n">' + formatCLP(tot.comm) + '</td><td class="n">' + formatNet(tot.left) + '</td><td></td></tr></tfoot></table>'
         : '<div class="rep-sub">No hay servicios registrados este mes.</div>') +
+      (ghostNoteText(prefix) ? '<div class="rep-sub" style="margin-top:2mm;">' + ghostNoteText(prefix) + '</div>' : '') +
 
       '<h2 class="rep-h">Compras y gastos generales <small>fuera de los servicios</small></h2>' +
       (gen.length ? '<table class="rep-t"><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th class="n">Neto</th><th class="n">IVA</th><th class="n">Total pagado</th></tr></thead><tbody>' +
@@ -5664,6 +6313,10 @@ Correo Avisos: abreya.chile@gmail.com`;
     document.getElementById('tab-compras').classList.toggle('active', tab==='compras');
     document.getElementById('tab-comparar').classList.toggle('active', tab==='comparar');
     document.getElementById('tab-informe').classList.toggle('active', tab==='informe');
+    document.getElementById('tab-pendientes').classList.toggle('active', tab==='pendientes');
+    document.getElementById('tab-cobranza').classList.toggle('active', tab==='cobranza');
+    document.getElementById('view-pendientes').hidden = tab!=='pendientes';
+    document.getElementById('view-cobranza').hidden = tab!=='cobranza';
     document.getElementById('view-agenda').hidden = tab!=='agenda';
     document.getElementById('view-clientes').hidden = tab!=='clientes';
     document.getElementById('view-tecnicos').hidden = tab!=='tecnicos';
@@ -5681,6 +6334,8 @@ Correo Avisos: abreya.chile@gmail.com`;
   document.getElementById('tab-compras').onclick = function(){ switchTab('compras'); renderComprasTab(); };
   document.getElementById('tab-comparar').onclick = function(){ switchTab('comparar'); renderCompararTab(); };
   document.getElementById('tab-informe').onclick = function(){ switchTab('informe'); renderInformeTab(); };
+  document.getElementById('tab-pendientes').onclick = function(){ switchTab('pendientes'); renderPendientesTab(); };
+  document.getElementById('tab-cobranza').onclick = function(){ switchTab('cobranza'); renderCobranzaTab(); };
   document.getElementById('client-search').oninput = function(){ renderClientsTab(); };
 
   /* ---------------- CSV helpers (shared) ---------------- */
@@ -5723,7 +6378,7 @@ Correo Avisos: abreya.chile@gmail.com`;
           c.phone || '',
           c.address || '',
           c.createdAt ? new Date(c.createdAt).toLocaleDateString('es-CL') : '',
-          String(servicesForClient(c.id).length)
+          String(servicesForClient(c.id).filter(function(x){ return !x.ghost; }).length)
         ]);
       });
     saveCsv('clientes-abreya-' + isoFromDate(new Date()) + '.csv', rowsToCsv(rows), btn, hint);
@@ -5799,6 +6454,8 @@ Correo Avisos: abreya.chile@gmail.com`;
       if(v.date < fromIso || v.date > toIso) return;
       if(onlyDone && !v.completed) return;
       if(onlyPaid && v.paymentStatus!=='pagado') return;
+      // Un indefinido solo aparece si hay plata con el técnico (gasto que pagó o efectivo que recibió)
+      if(v.ghost && !(expensesPaidByTech(v) > 0 || techCash(v) > 0)) return;
       out.push(Object.assign({id:id}, v));
     });
     out.sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
@@ -5818,17 +6475,32 @@ Correo Avisos: abreya.chile@gmail.com`;
   // Por servicio: base = monto - gastos pagados (nunca negativa).
   // A pagar al técnico = comisión + gastos que pagó él - efectivo ya recibido - adelantos del rango.
   function payTotals(items, pct, advSum){
-    var t = { count: items.length, billed: 0, spent: 0, base: 0, cash: 0, reimb: 0, adv: advSum || 0 };
+    var t = { count: 0, billed: 0, spent: 0, base: 0, cash: 0, reimb: 0, adv: advSum || 0 };
     items.forEach(function(s){
       var amount = Number(s.amount)||0, spent = expensesTotal(s);
-      t.billed += amount; t.spent += spent;
-      t.base += Math.max(0, amount - spent);
-      t.cash += Math.max(0, Number(s.cashAmount)||0);
+      t.spent += spent;
+      if(!s.ghost){ t.count++; t.billed += amount; t.base += Math.max(0, amount - spent); }   // indefinido: sin comisión
+      t.cash += techCash(s);
       t.reimb += expensesPaidByTech(s);
     });
     t.commission = pct ? Math.round(t.base * pct / 100) : null;
     t.toPay = t.commission == null ? null : t.commission + t.reimb - t.cash - t.adv;
     return t;
+  }
+
+  // Lo que corresponde al técnico en todo el rango, esté o no marcado como pagado.
+  // "paid" = parte que ya quedó pagada (total del período menos lo pendiente).
+  function payFullPeriod(allItems, pct, advList){
+    var full = payTotals(allItems, pct, sumBy(advList, 'amount'));
+    var pend = payTotals(allItems.filter(function(x){ return !x.techPaymentId; }), pct,
+      sumBy(advList.filter(function(a){ return !a.techPaymentId; }), 'amount'));
+    full.paid = full.toPay == null ? null : full.toPay - pend.toPay;
+    full.pending = pend.toPay;
+    full.paidCount = allItems.filter(function(x){ return !x.ghost && !!x.techPaymentId; }).length;
+    return full;
+  }
+  function payFullTitle(from, to){
+    return '<h4 style="margin:6px 0 0; font-size:13px; color:var(--ink-soft);">Total del período '+fmtShortDate(from)+' – '+fmtShortDate(to)+' (incluye lo ya pagado)</h4>';
   }
 
   function renderPagosTab(){
@@ -5869,7 +6541,8 @@ Correo Avisos: abreya.chile@gmail.com`;
         // Solo se calcula lo que aún no se ha pagado: los servicios y adelantos ya pagados quedan fuera
         var pend = items.filter(function(x){ return !x.techPaymentId; });
         var advPend = advancesFor(t.name, from, to).filter(function(a){ return !a.techPaymentId; });
-        return Object.assign({ name: t.name, pct: pct, paid: paid, total: items.length }, payTotals(pend, pct, sumBy(advPend, 'amount')));
+        var full = payFullPeriod(items, pct, advancesFor(t.name, from, to));
+        return Object.assign({ name: t.name, pct: pct, paid: paid, total: items.length, pendN: pend.length, full: full }, payTotals(pend, pct, sumBy(advPend, 'amount')));
       }).filter(function(r){ return r.total>0 || r.adv>0 || r.paid>0; });
       rows.sort(function(a,b){ return b.billed-a.billed; });
 
@@ -5882,7 +6555,20 @@ Correo Avisos: abreya.chile@gmail.com`;
         g.count += r.count; g.billed += r.billed; g.spent += r.spent; g.base += r.base; g.cash += r.cash;
         g.reimb += r.reimb; g.adv += r.adv; g.commission += r.commission||0; g.toPay += r.toPay||0;
       });
-      box.innerHTML = '<div class="pay-summary">' +
+      var gf = { count:0, billed:0, spent:0, commission:0, reimb:0, cash:0, adv:0, toPay:0, paid:0, pending:0 };
+      rows.forEach(function(r){ Object.keys(gf).forEach(function(k){ gf[k] += r.full[k] || 0; }); });
+      var money = function(n){ return n == null ? '—' : formatNet(n); };
+      var fullRow = function(name, f, pct){
+        return '<td>'+name+'</td><td class="mono"><b>'+money(f.toPay)+'</b></td><td class="mono" style="color:var(--green-ink)">'+money(f.paid)+'</td><td class="mono">'+money(f.pending)+'</td>' +
+          '<td class="mono">'+f.count+'</td><td class="mono">'+formatCLP(f.billed)+'</td><td class="mono">'+formatCLP(f.spent)+'</td>' +
+          '<td class="mono">'+(pct === 0 ? '—' : formatCLP(f.commission||0))+'</td><td class="mono">'+formatCLP(f.reimb)+'</td><td class="mono">'+formatCLP(f.cash)+'</td><td class="mono">'+formatCLP(f.adv)+'</td>';
+      };
+      var fullTable = payFullTitle(from, to) +
+        '<div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Técnico</th><th>Total del período</th><th>Parte ya pagada</th><th>Pendiente</th><th>Servicios</th><th>Facturado</th><th>Gastos</th><th>Comisión</th><th>+ Reembolso</th><th>− Efectivo</th><th>− Adelantos</th></tr></thead><tbody>' +
+        rows.map(function(r){ return '<tr>'+fullRow(escapeHtml(r.name), r.full, r.pct)+'</tr>'; }).join('') +
+        '</tbody><tfoot><tr>'+fullRow('<b>Total</b>', gf)+'</tr></tfoot></table></div>';
+      box.innerHTML = '<div class="pay-summary">' + fullTable +
+        '<h4 style="margin:14px 0 0; font-size:13px; color:var(--ink-soft);">Pendiente por pagar</h4>' +
         '<div class="pay-stat-grid">' +
           '<div class="pay-stat"><div class="l">Servicios</div><div class="v">'+g.count+'</div></div>' +
           '<div class="pay-stat"><div class="l">Total facturado</div><div class="v">'+formatCLP(g.billed)+'</div></div>' +
@@ -5898,7 +6584,7 @@ Correo Avisos: abreya.chile@gmail.com`;
         rows.map(function(r){
           return '<tr><td>'+escapeHtml(r.name)+'</td><td class="mono">'+r.count+'</td><td class="mono">'+formatCLP(r.billed)+'</td><td class="mono">'+formatCLP(r.spent)+'</td><td class="mono">'+formatCLP(r.base)+'</td>' +
             '<td class="mono">'+(r.pct ? r.pct+'% = '+formatCLP(r.commission) : '—')+'</td><td class="mono">'+formatCLP(r.reimb)+'</td><td class="mono">'+formatCLP(r.cash)+'</td><td class="mono">'+formatCLP(r.adv)+'</td>' +
-            '<td class="mono"><b>'+(r.total>0 && r.count===0 && !r.adv ? '<span style="color:var(--green-ink)">✓ Pagado</span>' : (r.toPay!=null ? formatNet(r.toPay) : '—'))+'</b></td>' +
+            '<td class="mono"><b>'+(r.total>0 && r.pendN===0 && !r.adv ? '<span style="color:var(--green-ink)">✓ Pagado</span>' : (r.toPay!=null ? formatNet(r.toPay) : '—'))+'</b></td>' +
             '<td class="mono">'+(r.paid ? formatCLP(r.paid) : '—')+'</td></tr>';
         }).join('') +
         '</tbody></table></div>' +
@@ -5913,6 +6599,8 @@ Correo Avisos: abreya.chile@gmail.com`;
       document.getElementById('btn-export-payroll').onclick = function(){
         var csvRows = [['Técnico','Servicios','Facturado','Gastos','Base (monto - gastos)','Comisión %','Comisión','Gastos pagados por el técnico','Efectivo recibido','Adelantos','A pagar']];
         rows.forEach(function(r){ csvRows.push([r.name, r.count, r.billed, r.spent, r.base, r.pct||'', r.commission!=null?r.commission:'', r.reimb, r.cash, r.adv, r.toPay!=null?r.toPay:'']); });
+        csvRows.push([], ['TOTAL DEL PERÍODO (INCLUYE LO YA PAGADO)'], ['Técnico','Servicios','Facturado','Gastos','Comisión','Gastos pagados por el técnico','Efectivo recibido','Adelantos','Total del período','Parte ya pagada','Pendiente']);
+        rows.forEach(function(r){ var f = r.full; csvRows.push([r.name, f.count, f.billed, f.spent, f.commission!=null?f.commission:'', f.reimb, f.cash, f.adv, f.toPay!=null?f.toPay:'', f.paid!=null?f.paid:'', f.pending!=null?f.pending:'']); });
         csvRows.push([], ['ADELANTOS DEL RANGO'], ['Fecha','Técnico','Método','Nota','Monto']);
         advancesFor('', from, to).forEach(function(a){ csvRows.push([a.date, a.technician||'', methodLabel(a.method), a.note||'', a.amount]); });
         csvRows.push([], ['PAGOS REGISTRADOS A TÉCNICOS'], ['Pagado el','Técnico','Período desde','Período hasta','Método','Nota','Monto']);
@@ -5935,7 +6623,7 @@ Correo Avisos: abreya.chile@gmail.com`;
         calc: { billed: T.billed, spent: T.spent, base: T.base, pct: pct, commission: T.commission, reimb: T.reimb, cash: T.cash, adv: T.adv, toPay: T.toPay } };
       var payBar = '';
       if(pct){
-        payBar = '<div class="pay-stat-grid"><div class="pay-stat"><div class="l">Ya pagado al técnico</div><div class="v">'+formatCLP(paidSum)+'</div></div>' +
+        payBar = '<div class="pay-stat-grid"><div class="pay-stat"><div class="l">Pagado según registros</div><div class="v">'+formatCLP(paidSum)+'</div></div>' +
           (paidItems.length ? '<div class="pay-stat"><div class="l">Servicios ya pagados</div><div class="v">'+paidItems.length+'</div></div>' : '') + '</div>';
         if(items.length && T.toPay > 0){
           payBar += '<button class="btn btn-primary btn-sm" id="btn-reg-pay" style="margin:6px 0;">✔ Marcar período como pagado ('+formatCLP(T.toPay)+')</button>';
@@ -5950,13 +6638,26 @@ Correo Avisos: abreya.chile@gmail.com`;
           '</div>';
         }
       }
+      var F = payFullPeriod(allItems, pct, advList);
+      var stat = function(l, v, color){ return '<div class="pay-stat"><div class="l">'+l+'</div><div class="v"'+(color?' style="color:'+color+'"':'')+'>'+v+'</div></div>'; };
+      var fullBlock = payFullTitle(from, to) +
+        '<div class="pay-stat-grid">' +
+          stat('Servicios', F.count + (F.paidCount ? ' <span style="font-size:12px; color:var(--green-ink)">('+F.paidCount+' pagado'+(F.paidCount===1?'':'s')+')</span>' : '')) +
+          stat('Facturado', formatCLP(F.billed)) + stat('Gastos', formatCLP(F.spent)) +
+          (pct ? stat('Comisión ('+pct+'%)', formatCLP(F.commission)) : '') +
+          stat('+ Gastos que pagó el técnico', formatCLP(F.reimb)) + stat('− Efectivo ya recibido', formatCLP(F.cash)) + stat('− Adelantos del rango', formatCLP(F.adv)) +
+        '</div>' +
+        (pct ? '<div class="pay-stat-grid">' + stat('Total que corresponde al técnico', formatNet(F.toPay)) +
+          stat('Parte ya pagada (según cálculo)', formatNet(F.paid), 'var(--green-ink)') + stat('Pendiente', formatNet(F.pending)) + '</div>' : '');
       var doneCount = items.filter(function(s){ return s.completed; }).length;
       var paidCount = items.filter(function(s){ return s.paymentStatus==='pagado'; }).length;
 
       box.innerHTML = '<div class="pay-summary">' +
         '<h2 style="margin:0; font-size:18px; font-family:var(--font-display);">'+escapeHtml(techSel)+'</h2>' +
+        fullBlock +
+        '<h4 style="margin:14px 0 0; font-size:13px; color:var(--ink-soft);">Pendiente por pagar</h4>' +
         '<div class="pay-stat-grid">' +
-          '<div class="pay-stat"><div class="l">Servicios</div><div class="v">'+items.length+'</div></div>' +
+          '<div class="pay-stat"><div class="l">Servicios</div><div class="v">'+T.count+'</div></div>' +
           '<div class="pay-stat"><div class="l">Realizados</div><div class="v">'+doneCount+'</div></div>' +
           '<div class="pay-stat"><div class="l">Cobrados</div><div class="v">'+paidCount+'</div></div>' +
           '<div class="pay-stat"><div class="l">Facturado</div><div class="v">'+formatCLP(T.billed)+'</div></div>' +
@@ -5976,8 +6677,8 @@ Correo Avisos: abreya.chile@gmail.com`;
           allItems.map(function(s){
             var d = dateFromISO(s.date), pp = payTotals([s], 0);
             return '<tr class="fin-row" data-id="'+s.id+'"><td>'+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+'</td><td>'+escapeHtml(s.clientName||'')+'</td>' +
-              '<td class="mono">'+formatCLP(s.amount)+'</td><td class="mono">'+formatCLP(pp.spent)+'</td><td class="mono">'+formatCLP(pp.reimb)+'</td><td class="mono">'+formatCLP(pp.base)+'</td><td class="mono">'+formatCLP(pp.cash)+'</td>' +
-              '<td>'+(s.paymentStatus==='pagado'?'Pagado':'Pendiente')+(s.techPaymentId ? '<div class="field-hint" style="color:var(--green-ink); margin:0;">✓ Técnico pagado</div>' : '')+'</td></tr>';
+              '<td class="mono">'+(s.ghost ? '—' : formatCLP(s.amount))+'</td><td class="mono">'+formatCLP(pp.spent)+'</td><td class="mono">'+formatCLP(pp.reimb)+'</td><td class="mono">'+formatCLP(pp.base)+'</td><td class="mono">'+formatCLP(pp.cash)+'</td>' +
+              '<td>'+(s.ghost?'👻 Indefinido':(s.paymentStatus==='pagado'?'Pagado':'Pendiente'))+(s.techPaymentId ? '<div class="field-hint" style="color:var(--green-ink); margin:0;">✓ Técnico pagado</div>' : '')+'</td></tr>';
           }).join('') + '</tbody></table></div>'
           : '<div class="empty-state" style="padding:24px;"><div class="msg">No hay servicios de este técnico en el rango seleccionado.</div></div>') +
         '<h4 style="margin:10px 0 0; font-size:13px; color:var(--ink-soft);">Adelantos del rango</h4>' +
@@ -5992,13 +6693,15 @@ Correo Avisos: abreya.chile@gmail.com`;
         var csvRows = [['N° de seguimiento','Fecha','Hora','Cliente','Monto','Gastos','Gastos pagados por el técnico','Base (monto - gastos)','Efectivo recibido','Estado de cobro','Realizado','Pago al técnico']];
         allItems.forEach(function(s){
           var pp = payTotals([s], 0);
-          csvRows.push([s.trackingCode||'', s.date, s.time||'', s.clientName||'', s.amount||0, pp.spent, pp.reimb, pp.base, pp.cash, s.paymentStatus==='pagado'?'Pagado':'Pendiente', s.completed?'Sí':'No', s.techPaymentId?'Pagado':'Pendiente']);
+          csvRows.push([s.trackingCode||'', s.date, s.time||'', s.clientName||'', s.ghost?0:(s.amount||0), pp.spent, pp.reimb, pp.base, pp.cash, s.ghost?'Indefinido':(s.paymentStatus==='pagado'?'Pagado':'Pendiente'), s.completed?'Sí':'No', s.techPaymentId?'Pagado':'Pendiente']);
         });
         csvRows.push([]);
         csvRows.push(['','Totales (solo servicios pendientes de pago)','','',T.billed,T.spent,T.reimb,T.base,T.cash,'','']);
         if(pct) csvRows.push(['','Comisión '+pct+'% de la base','','','','','','',T.commission,'','']);
         csvRows.push(['','Adelantos del rango (descuento)','','','','','','',T.adv,'','']);
         if(pct) csvRows.push(['','A pagar (comisión + gastos del técnico - efectivo - adelantos)','','','','','','',T.toPay,'','']);
+        csvRows.push([], ['TOTAL DEL PERÍODO (INCLUYE LO YA PAGADO)'], ['Servicios','Facturado','Gastos','Comisión','Gastos pagados por el técnico','Efectivo recibido','Adelantos','Total del período','Parte ya pagada','Pendiente']);
+        csvRows.push([F.count, F.billed, F.spent, F.commission!=null?F.commission:'', F.reimb, F.cash, F.adv, F.toPay!=null?F.toPay:'', F.paid!=null?F.paid:'', F.pending!=null?F.pending:'']);
         csvRows.push([], ['ADELANTOS'], ['Fecha','Método','Nota','Monto']);
         advList.forEach(function(a){ csvRows.push([a.date, methodLabel(a.method), a.note||'', a.amount]); });
         csvRows.push([], ['PAGOS REGISTRADOS'], ['Pagado el','Período desde','Período hasta','Método','Nota','Monto']);
@@ -6077,10 +6780,23 @@ Correo Avisos: abreya.chile@gmail.com`;
           '<div class="field"><label>Técnico asignado</label><div class="combo"><input type="text" id="f-tech" autocomplete="off" value="'+escapeHtml(data.technician)+'" placeholder="Seleccionar o escribir…">' +
             '<div class="combo-panel" id="tech-panel" hidden></div></div></div>' +
         '</div>' +
-        '<div class="field"><label>Estado de cobro</label><select id="f-status">' +
+        (data.ghost ? '<div class="field-hint">👻 Este servicio está indefinido. Para cobrarlo, primero reactívalo desde el detalle.</div>' : '') +
+        (data.ghost ? '' :
+          '<div class="field"><label>Factura e IVA</label><select id="f-vat">' +
+            '<option value="none"'+(!data.invoiced?' selected':'')+'>Sin factura</option>' +
+            '<option value="incluido"'+(data.invoiced && data.ivaMode!=='neto'?' selected':'')+'>Con factura · el monto YA incluye IVA</option>' +
+            '<option value="neto"'+(data.invoiced && data.ivaMode==='neto'?' selected':'')+'>Con factura · el monto es NETO (se suma IVA 19%)</option>' +
+          '</select><div class="field-hint" id="f-vat-calc"></div></div>') +
+        '<div class="field"'+(data.ghost?' hidden':'')+'><label>Estado de cobro</label><select id="f-status">' +
           '<option value="pendiente"'+(data.paymentStatus!=='pagado'?' selected':'')+'>Pendiente</option>' +
           '<option value="pagado"'+(data.paymentStatus==='pagado'?' selected':'')+'>Pagado</option>' +
         '</select></div>' +
+        (isEdit ? '' :
+          '<div class="field-row">' +
+            '<div class="field"><label>Abono (opcional)</label><input type="number" id="f-dep" min="0" step="1" value="'+escapeHtml((data.deposit && data.deposit.amount) || '')+'" placeholder="0"></div>' +
+            '<div class="field"><label>Cómo abonó</label><select id="f-dep-method">'+payMethodOptions('transferencia')+'</select></div>' +
+          '</div>' +
+          '<label class="inv-check" id="f-dep-tech-row" hidden><input type="checkbox" id="f-dep-tech"> El efectivo lo recibió el técnico (se descuenta de su comisión)</label>') +
         '<div class="field"><label>Notas (opcional)</label><textarea id="f-notes" placeholder="Notas internas">'+escapeHtml(data.notes)+'</textarea></div>' +
         '<div class="form-error" id="f-error">Completa fecha, hora, cliente, teléfono, dirección, descripción y monto.</div>' +
         '<div class="modal-actions">' +
@@ -6093,6 +6809,18 @@ Correo Avisos: abreya.chile@gmail.com`;
     document.getElementById('m-close').onclick = closeModal;
     document.getElementById('m-cancel').onclick = closeModal;
     setupTechCombo();
+    var vatSel = document.getElementById('f-vat');
+    function paintVat(){
+      var box = document.getElementById('f-vat-calc');
+      if(!vatSel || !box) return;
+      var a = Number(document.getElementById('f-amount').value) || 0;
+      if(vatSel.value === 'none' || !a){ box.textContent = ''; return; }
+      var c = ivaOf({ invoiced: true, amount: a, ivaMode: vatSel.value });
+      box.innerHTML = 'Neto <b>'+formatCLP(c.net)+'</b> + IVA <b>'+formatCLP(c.iva)+'</b> = <b>Total a cobrar al cliente '+formatCLP(c.total)+'</b>';
+    }
+    if(vatSel){ vatSel.onchange = paintVat; document.getElementById('f-amount').addEventListener('input', paintVat); paintVat(); }
+    var depMethod = document.getElementById('f-dep-method');
+    if(depMethod) depMethod.onchange = function(){ document.getElementById('f-dep-tech-row').hidden = depMethod.value !== 'efectivo'; };
     document.getElementById('f-address-maps').onclick = function(){
       var q = document.getElementById('f-address').value.trim();
       if(!q) return;
@@ -6123,6 +6851,12 @@ Correo Avisos: abreya.chile@gmail.com`;
         paymentStatus: document.getElementById('f-status').value,
         notes: document.getElementById('f-notes').value.trim()
       };
+      if(vatSel) payload.vat = vatSel.value;
+      var depEl = document.getElementById('f-dep');
+      if(depEl && Number(depEl.value) > 0){
+        payload.deposit = { amount: Number(depEl.value), method: depMethod.value, byTech: document.getElementById('f-dep-tech').checked,
+          note: (data.deposit && data.deposit.note) || '' };
+      }
       var required = ['date','time','clientName','phone','address','description','amount'];
       var missing = required.some(function(k){ return !payload[k] && payload[k]!==0; });
       if(missing){ document.getElementById('f-error').classList.add('show'); return; }
@@ -6144,6 +6878,141 @@ Correo Avisos: abreya.chile@gmail.com`;
   }
   document.getElementById('btn-new').onclick = function(){ openAppointmentForm(null); };
 
+  /* ---------------- abonos del cliente (por servicio) ---------------- */
+  // Cada abono: monto, forma de pago, fecha y nota. Cuentan como cobrado; el efectivo que
+  // recibió el técnico además se descuenta de su comisión en la pestaña Pagos.
+  function setupDeposits(id, s){
+    var box = document.getElementById('m-deposits');
+    var rows = depositsList(s).map(function(d){
+      return { id: d.id || newExpId(), amount: Number(d.amount)||0, method: PAY_METHODS[d.method] ? d.method : 'otro', date: d.date || '', byTech: !!d.byTech, note: d.note || '' };
+    });
+    var timer = null, dirty = false;
+
+    function total(){ return rows.reduce(function(a,c){ return a + Math.max(0, Number(c.amount)||0); }, 0); }
+    function payload(){
+      return rows.filter(function(c){ return (Number(c.amount)||0) > 0 || c.note.trim(); })
+        .map(function(c){ return { id: c.id, amount: Math.max(0, Number(c.amount)||0), method: c.method, date: c.date,
+          byTech: c.method === 'efectivo' && c.byTech, note: c.note.trim() }; });
+    }
+    async function save(){
+      clearTimeout(timer); timer = null;
+      if(!dirty) return;
+      dirty = false;
+      if(!state.db || !state.services.has(id)) return;
+      try{
+        await state.db.collection('services').doc(id).update({ deposits: payload() });
+      }catch(err){
+        console.error(err);
+        dirty = true;
+        alert('No se pudo guardar el abono. Revisa tu conexión e intenta de nuevo.');
+      }
+    }
+    function scheduleSave(){ dirty = true; clearTimeout(timer); timer = setTimeout(save, 400); }
+    modalCloseHooks.push(save);
+
+    function refreshTotals(){
+      var cur = state.services.get(id) || s;
+      var due = totalDue(cur), t = total(), paid = cur.paymentStatus === 'pagado';
+      var cash = box.cashNow != null ? box.cashNow : Math.max(0, Number(cur.cashAmount)||0), got = t + cash;
+      document.getElementById('dep-total').textContent = formatCLP(t);
+      var cashBox = document.getElementById('m-payment');
+      if(cashBox && cashBox.onDepositsChange) cashBox.onDepositsChange(t);
+      var r = document.getElementById('dep-rest');
+      if(r){
+        var rest = paid ? 0 : due - got;
+        r.textContent = formatNet(rest);
+        r.className = 'mono ' + (rest < 0 ? 'neg' : 'pos');
+      }
+      var warn = document.getElementById('dep-warn');
+      var msg = cur.ghost ? '' : (got > due ? 'Lo recibido (abonos y efectivo) supera el total del trabajo.' : (!paid && due > 0 && got === due ? 'Lo recibido cubre el total: márcalo como pagado.' : ''));
+      warn.textContent = msg;
+      warn.hidden = !msg;
+    }
+    function rowHtml(c, i){
+      return '<div class="exp-item" data-i="'+i+'">' +
+        '<div class="exp-item-top"><span>Abono '+(i+1)+'</span><button type="button" class="exp-x" title="Quitar">✕ quitar</button></div>' +
+        '<div class="exp-cols" style="grid-template-columns:1fr 1fr;">' +
+          '<label>Monto (CLP)<input type="number" class="d-amt" min="0" step="1" value="'+(c.amount||'')+'" placeholder="0"></label>' +
+          '<label>Cómo abonó<select class="inv-num d-method">'+payMethodOptions(c.method)+'</select></label>' +
+          '<label>Fecha<input type="date" class="d-date" value="'+escapeHtml(c.date)+'"></label>' +
+          '<label>Nota (opcional)<input type="text" class="d-note" placeholder="Ej: reserva de materiales" value="'+escapeHtml(c.note)+'"></label>' +
+        '</div>' +
+        '<label class="inv-check d-tech-row"'+(c.method==='efectivo'?'':' hidden')+'><input type="checkbox" class="d-tech"'+(c.byTech?' checked':'')+'> Lo recibió el técnico (se descuenta de su comisión)</label>' +
+        '<div class="button-row">' +
+          '<button type="button" class="btn btn-wsp btn-sm d-wa">📲 Enviar comprobante</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm d-pdf">📄 PDF</button>' +
+        '</div>' +
+      '</div>';
+    }
+    function paint(focusLast){
+      box.innerHTML = '<div class="inv-box">' +
+        '<div class="inv-head">Abonos del cliente</div>' +
+        (rows.length ? rows.map(rowHtml).join('') : '<div class="exp-empty">Sin abonos registrados.</div>') +
+        '<button type="button" class="exp-addbtn" id="dep-add">+ Agregar abono</button>' +
+        '<div class="exp-net"><span>Abonado (suma)</span><span class="mono" id="dep-total"></span></div>' +
+        ((state.services.get(id) || s).ghost ? '' : '<div class="exp-net"><span>Saldo por cobrar</span><span id="dep-rest"></span></div>') +
+        '<div class="exp-empty" id="dep-warn" style="color:var(--danger);" hidden></div>' +
+      '</div>';
+      box.querySelectorAll('.exp-item').forEach(function(row){
+        var i = Number(row.getAttribute('data-i'));
+        var amt = row.querySelector('.d-amt'), method = row.querySelector('.d-method'), date = row.querySelector('.d-date'),
+            note = row.querySelector('.d-note'), tech = row.querySelector('.d-tech');
+        function onInput(){
+          rows[i].amount = Number(amt.value) || 0;
+          rows[i].method = method.value;
+          rows[i].date = date.value;
+          rows[i].note = note.value;
+          rows[i].byTech = tech.checked;
+          row.querySelector('.d-tech-row').hidden = method.value !== 'efectivo';
+          refreshTotals();
+          scheduleSave();
+        }
+        [amt, method, date, note, tech].forEach(function(el){
+          el.addEventListener('input', onInput);
+          el.addEventListener('change', function(){ onInput(); save(); });
+        });
+        row.querySelector('.exp-x').onclick = function(){
+          rows.splice(i, 1);
+          dirty = true;
+          paint();
+          save();
+        };
+        // Datos del comprobante con lo que se ve en pantalla (aunque aún no termine de guardarse)
+        function receipt(){
+          if(!(rows[i].amount > 0)){ alert('Primero escribe el monto del abono.'); return null; }
+          var cur = Object.assign({}, state.services.get(id) || s, { deposits: rows.slice() });
+          var cashBox = document.getElementById('m-deposits');
+          if(cashBox && cashBox.cashNow != null) cur.cashAmount = cashBox.cashNow;
+          return { s: cur, d: rows[i], number: (cur.trackingCode || 'S/N') + '-A' + (i+1) };
+        }
+        row.querySelector('.d-wa').onclick = function(){
+          var r = receipt(); if(!r) return;
+          save();
+          var link = waLink(r.s.phone, receiptMessage(r));
+          if(!link){ alert('Este cliente no tiene teléfono registrado.'); return; }
+          window.open(link, '_blank', 'noopener');
+        };
+        row.querySelector('.d-pdf').onclick = function(){
+          var r = receipt(); if(!r) return;
+          save();
+          if(window.CVPdf) window.CVPdf.run(function(){ return receiptPdfOptions(r); });
+        };
+      });
+      document.getElementById('dep-add').onclick = function(){
+        rows.push({ id: newExpId(), amount: 0, method: 'transferencia', date: isoFromDate(new Date()), byTech: false, note: '' });
+        paint(true);
+      };
+      refreshTotals();
+      if(focusLast){
+        var inputs = box.querySelectorAll('.d-amt');
+        if(inputs.length) inputs[inputs.length-1].focus();
+      }
+    }
+    box.onCashChange = function(cash){ box.cashNow = cash; refreshTotals(); };
+    box.cashNow = null;
+    paint();
+  }
+
   /* ---------------- cash received by the technician (per service) ---------------- */
   // Montos en pesos de efectivo que recibió el técnico (puede haber varios). Se suman, se restan
   // del total del trabajo y se descuentan de la comisión del técnico en la pestaña Pagos.
@@ -6154,6 +7023,8 @@ Correo Avisos: abreya.chile@gmail.com`;
       ? s.cashPayments.map(function(c){ return { id: c.id || newExpId(), amount: Number(c.amount)||0, note: c.note || '' }; })
       : (Number(s.cashAmount) > 0 ? [{ id: newExpId(), amount: Number(s.cashAmount), note: '' }] : []);
     var timer = null, dirty = false;
+    var depSum = depositsTotal(s);   // abonos del cliente: se restan del resto por cobrar
+    box.onDepositsChange = function(t){ depSum = t; refreshTotals(); };
 
     function total(){ return rows.reduce(function(a,c){ return a + Math.max(0, Number(c.amount)||0); }, 0); }
     function payload(){
@@ -6177,7 +7048,11 @@ Correo Avisos: abreya.chile@gmail.com`;
     modalCloseHooks.push(save);
 
     function refreshTotals(){
-      var t = total(), rest = amount - t;
+      if(!document.getElementById('cash-total')) return;
+      var t = total(), rest = amount - depSum - t;
+      var depBox = document.getElementById('m-deposits');
+      if(depBox && depBox.onCashChange && depBox.cashNow !== t) depBox.onCashChange(t);
+      document.getElementById('cash-rest-label').textContent = depSum > 0 ? 'Resto del trabajo (total − abonos ' + formatCLP(depSum) + ' − efectivo)' : 'Resto del trabajo (total − efectivo)';
       document.getElementById('cash-total').textContent = formatCLP(t);
       var r = document.getElementById('cash-rest');
       r.textContent = formatNet(rest);
@@ -6200,9 +7075,9 @@ Correo Avisos: abreya.chile@gmail.com`;
         '<button type="button" class="exp-addbtn" id="cash-add">+ Agregar efectivo recibido</button>' +
         '<div class="exp-net"><span>Total del trabajo</span><span class="mono">'+formatCLP(amount)+'</span></div>' +
         '<div class="exp-net"><span>Efectivo recibido (suma)</span><span class="mono" id="cash-total"></span></div>' +
-        '<div class="exp-net"><span>Resto del trabajo (total − efectivo)</span><span id="cash-rest"></span></div>' +
-        '<div class="exp-empty" id="cash-warn" style="color:var(--danger);" hidden>El efectivo registrado supera el total del trabajo.</div>' +
-        '<div class="fin-note" style="font-size:12px; color:var(--ink-faint); line-height:1.5;">El efectivo se descuenta de la comisión del técnico en la pestaña Pagos.</div>' +
+        '<div class="exp-net"><span id="cash-rest-label">Resto del trabajo (total − efectivo)</span><span id="cash-rest"></span></div>' +
+        '<div class="exp-empty" id="cash-warn" style="color:var(--danger);" hidden>El efectivo (más los abonos) supera el total del trabajo.</div>' +
+        '<div class="fin-note" style="font-size:12px; color:var(--ink-faint); line-height:1.5;">El efectivo se descuenta de la comisión del técnico en la pestaña Pagos. No repitas aquí los abonos: los que recibió el técnico ya se descuentan desde "Abonos del cliente".</div>' +
       '</div>';
       box.querySelectorAll('.exp-item').forEach(function(row){
         var i = Number(row.getAttribute('data-i'));
@@ -6485,28 +7360,35 @@ Correo Avisos: abreya.chile@gmail.com`;
       '<div class="modal-body">' +
         (s.trackingCode ? '<div style="font-family:var(--font-mono); font-size:12.5px; color:var(--ink-faint);">N° de seguimiento <strong style="color:var(--ink); font-size:15px; letter-spacing:.03em;">'+escapeHtml(s.trackingCode)+'</strong></div>' : '') +
         '<div class="detail-top">' +
-          '<span style="display:flex; gap:6px;">' +
-            '<span class="status-pill '+(s.paymentStatus==='pagado'?'pagado':'pendiente')+'">'+(s.paymentStatus==='pagado'?'Pagado':'Pendiente')+'</span>' +
-            '<span class="status-pill '+(s.completed?'realizado':'porhacer')+'">'+(s.completed?'Realizado':'Por realizar')+'</span>' +
+          '<span style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            payPillHtml(s) +
+            (s.ghost ? '' : '<span class="status-pill '+(s.completed?'realizado':'porhacer')+'">'+(s.completed?'Realizado':'Por realizar')+'</span>') +
             (s.techPaymentId ? '<span class="status-pill pagado">Técnico pagado ✓</span>' : '') +
             (s.assignedTo ? '<span class="status-pill asignado">🔒 Asignado a '+escapeHtml(s.assignedTo)+'</span>' : '') +
-            '<span class="status-pill '+(s.invoiced?'facturado':'sinfactura')+'">'+(s.invoiced?('Factura '+escapeHtml(s.invoiceNumber||'emitida')):'Sin factura')+'</span>' +
+            (s.ghost ? '' : '<span class="status-pill '+(s.invoiced?'facturado':'sinfactura')+'">'+(s.invoiced?('Factura '+escapeHtml(s.invoiceNumber||'emitida')):'Sin factura')+'</span>') +
           '</span>' +
         '</div>' +
-        '<div class="button-row">' +
-          '<button class="btn btn-ghost btn-sm" id="m-toggle-done">Marcar como '+(s.completed?'no realizado':'realizado')+'</button>' +
-          '<button class="btn btn-soft btn-sm" id="m-toggle-status">Marcar como '+(s.paymentStatus==='pagado'?'pendiente':'pagado')+'</button>' +
-        '</div>' +
-        '<div class="wa-actions">'+waTechButton(s,'btn-wa')+waClientButton(s,'btn-wa')+'</div>' +
+        (s.ghost
+          ? '<div class="field-hint">👻 Visita sin servicio concretado: no suma en cantidad de servicios ni en montos.'+(s.assignedTo ? ' '+escapeHtml(s.assignedTo)+' sigue viendo el horario apartado.' : '')+'</div>' +
+            '<div class="button-row"><button class="btn btn-primary btn-sm" id="m-ghost">↺ Reactivar servicio</button></div>'
+          : '<div class="button-row">' +
+              '<button class="btn btn-ghost btn-sm" id="m-toggle-done">Marcar como '+(s.completed?'no realizado':'realizado')+'</button>' +
+              '<button class="btn btn-soft btn-sm" id="m-toggle-status">Marcar como '+(s.paymentStatus==='pagado'?'pendiente':'pagado')+'</button>' +
+              '<button class="btn btn-ghost btn-sm" id="m-ghost">👻 Dejar indefinido</button>' +
+            '</div>') +
+        '<div id="m-ghost-msg" class="form-error"></div>' +
+        (!s.ghost && s.ghostPayId && s.techPaymentId === s.ghostPayId ? '<div class="field-hint">⚠ Este servicio ya entró en un pago al técnico; su comisión no se volverá a calcular salvo que elimines ese pago.</div>' : '') +
+        '<div class="wa-actions">'+(s.ghost ? '' : waTechButton(s,'btn-wa'))+waClientButton(s,'btn-wa')+'</div>' +
         '<div class="detail-row"><div class="detail-icon">🗓️</div><div class="detail-text"><div class="l">Fecha y hora</div><div class="v">'+escapeHtml(dateLabel)+'</div></div></div>' +
         '<div class="detail-row"><div class="detail-icon">👤</div><div class="detail-text"><div class="l">Cliente</div><div class="v">'+escapeHtml(s.clientName)+'</div></div></div>' +
         '<div class="detail-row"><div class="detail-icon">📞</div><div class="detail-text"><div class="l">Teléfono</div><div class="v mono"><a href="tel:'+escapeHtml(s.phone)+'">'+escapeHtml(s.phone)+'</a></div></div></div>' +
         '<div class="detail-row"><div class="detail-icon">📍</div><div class="detail-text"><div class="l">Dirección</div><div class="v"><a href="'+mapsUrl(s.address)+'" target="_blank" rel="noopener">'+escapeHtml(s.address)+' ↗</a></div></div></div>' +
         '<div class="detail-row"><div class="detail-icon">📝</div><div class="detail-text"><div class="l">Descripción</div><div class="v">'+escapeHtml(s.description)+'</div></div></div>' +
         (s.quoteNumber ? '<div class="detail-row"><div class="detail-icon">#</div><div class="detail-text"><div class="l">N° de cotización</div><div class="v mono">'+escapeHtml(s.quoteNumber)+' <button class="btn btn-ghost btn-sm" id="m-open-quote" style="margin-left:8px;">Ver cotización</button></div></div></div>' : '') +
-        '<div class="detail-row"><div class="detail-icon">💰</div><div class="detail-text"><div class="l">Monto</div><div class="v mono">'+formatCLP(s.amount)+'</div></div></div>' +
+        '<div class="detail-row"><div class="detail-icon">💰</div><div class="detail-text"><div class="l">Monto</div><div class="v mono">'+formatCLP(s.amount)+(s.invoiced && s.ivaMode==='neto' ? ' <span class="fin-exp">+ IVA = <b>'+formatCLP(totalDue(s))+'</b> a cobrar</span>' : '')+'</div></div></div>' +
         (s.technician ? '<div class="detail-row"><div class="detail-icon">🔧</div><div class="detail-text"><div class="l">Técnico asignado</div><div class="v">'+escapeHtml(s.technician)+'</div></div></div>' : '') +
         (s.notes ? '<div class="detail-row"><div class="detail-icon">🗒️</div><div class="detail-text"><div class="l">Notas</div><div class="v">'+escapeHtml(s.notes)+'</div></div></div>' : '') +
+        '<div id="m-deposits"></div>' +
         '<div id="m-payment"></div>' +
         '<div id="m-invoice"></div>' +
         '<div id="m-expenses"></div>' +
@@ -6519,23 +7401,45 @@ Correo Avisos: abreya.chile@gmail.com`;
     openModal(html);
     document.getElementById('m-close').onclick = closeModal;
     document.getElementById('m-edit').onclick = function(){ openAppointmentForm(Object.assign({id:id}, s)); };
+    setupDeposits(id, s);
     setupPayment(id, s);
-    setupInvoice(id, s);
+    if(!s.ghost) setupInvoice(id, s);
     setupExpenses(id, s);
     var oq = document.getElementById('m-open-quote');
     if(oq) oq.onclick = function(){ closeModal(); if(window.AYApp) window.AYApp.openQuote(s.quoteNumber); };
-    document.getElementById('m-toggle-status').onclick = async function(){
+    document.getElementById('m-ghost').onclick = async function(){
+      var cur = state.services.get(id) || s;
+      if(!cur.ghost){
+        var why = cur.techPaymentId ? 'ya fue incluido en un pago al técnico (elimina ese pago primero)'
+          : cur.paymentStatus === 'pagado' ? 'está marcado como pagado (márcalo como pendiente primero)'
+          : cur.invoiced ? 'tiene factura (quita la factura primero)' : '';
+        if(why){
+          var m = document.getElementById('m-ghost-msg');
+          m.textContent = 'No se puede dejar indefinido: ' + why + '. Si cobraste la visita, puedes dejarlo como servicio normal y cambiar el monto al valor de la visita.';
+          m.classList.add('show');
+          return;
+        }
+      }
+      try{ await setGhost(id, !cur.ghost); closeModal(); }
+      catch(err){
+        console.error(err);
+        var e = document.getElementById('m-ghost-msg'); e.textContent = 'No se pudo guardar. Intenta de nuevo.'; e.classList.add('show');
+      }
+    };
+    var tStatus = document.getElementById('m-toggle-status');
+    if(tStatus) tStatus.onclick = async function(){
       var next = s.paymentStatus==='pagado' ? 'pendiente' : 'pagado';
       await setPaymentStatus(id, next);
       closeModal();
     };
-    document.getElementById('m-toggle-done').onclick = async function(){
+    var tDone = document.getElementById('m-toggle-done');
+    if(tDone) tDone.onclick = async function(){
       await setCompleted(id, !s.completed);
       closeModal();
     };
     document.getElementById('m-delete').onclick = function(){
       document.getElementById('m-confirm-slot').innerHTML =
-        '<div class="confirm-box"><span>¿Eliminar esta cita? No se puede deshacer.</span>' +
+        '<div class="confirm-box"><span>¿Eliminar esta cita? Irá a la papelera y la puedes recuperar.</span>' +
         '<span style="display:flex; gap:8px;"><button class="btn btn-ghost btn-sm" id="m-cancel-del">Cancelar</button><button class="btn btn-danger btn-sm" id="m-confirm-del">Eliminar</button></span></div>';
       document.getElementById('m-cancel-del').onclick = function(){ document.getElementById('m-confirm-slot').innerHTML=''; };
       document.getElementById('m-confirm-del').onclick = async function(){
@@ -6558,6 +7462,9 @@ Correo Avisos: abreya.chile@gmail.com`;
     if(state.activeTab==='compras') renderComprasTab();
     if(state.activeTab==='comparar') renderCompararTab();
     if(state.activeTab==='informe') renderInformeTab();
+    if(state.activeTab==='pendientes') renderPendientesTab();
+    if(state.activeTab==='cobranza') renderCobranzaTab();
+    renderTodoBadges();
   }
 
   document.getElementById('btn-back').onclick = function(){ if(window.AYApp) window.AYApp.show('cotizador'); };
@@ -6583,6 +7490,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   function resetState(){
     state.services = new Map(); state.clients = new Map(); state.technicians = new Map(); state.purchases = new Map(); state.advances = new Map(); state.blocks = new Map(); state.techPayments = new Map();
     state.activeClientId = null; state.activeTechId = null;
+    state.settings = {};
   }
   /* ---------------- servicios asignados a un socio (CerraVolt) ---------------- */
   // El socio se trata como un técnico: aparece en Pagos con su porcentaje de ganancia.
@@ -6630,6 +7538,7 @@ Correo Avisos: abreya.chile@gmail.com`;
   }
 
   window.AYAgenda = {
+    trashDoc: trashDoc,
     upsertPartnerService: upsertPartnerService,
     unassignPartnerService: unassignPartnerService,
     getTechPct: getTechPct,
